@@ -28,10 +28,8 @@
   window.firebaseRef = ref;
   window.firebaseOnValue = onValue;
   window.firebaseSet = set;
-  window.isSavingData = false;
 
   onValue(ref(db, 'archiveData'), (snapshot) => {
-    if (window.isSavingData) return;
     const data = snapshot.val();
     if (data) {
       if (data.setsData) setsData = data.setsData;
@@ -43,10 +41,6 @@
       localStorage.setItem("local_CHONG_EPS", JSON.stringify(CHONG_EPS));
       
       if (typeof render === "function") render();
-    }
-  }, (error) => {
-    if (typeof showSaveToast === "function") {
-      showSaveToast("서버 연결 오류: " + error.message, true);
     }
   });
 </script>
@@ -242,6 +236,7 @@ td.mono { font-weight: 500; }
 .ep-box { border: 2px solid #12161c; border-radius: 12px; padding: 20px; background: var(--surface); position: relative; overflow: hidden; }
 .ep-box-title { font-size: 15px; font-weight: bold; color: var(--page-fg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .ep-box-title-line { margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+/* 공지 섹션 상단 제목 영역만 연노랑 파스텔색 채우기 */
 .ep-box-title.notice-header {
   background-color: #fef9c3;
   margin: -20px -20px 14px -20px;
@@ -268,18 +263,9 @@ footer.bottom-footer {
 #admin-bar button { background: #ef4444; color: #fff; border: 0; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
 .btn-btn { font: inherit; font-size: 12px; padding: 3px 8px; border-radius: 6px; cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); }
 .btn-accent { background: var(--accent); color: #fff; border: 0; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-
-#save-toast {
-  position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-  background: #16a34a; color: #fff; padding: 10px 22px; border-radius: 999px;
-  font-weight: bold; font-size: 13.5px; z-index: 2000; display: none;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
-}
 </style>
 </head>
 <body>
-
-<div id="save-toast">✓ 서버 저장 완료</div>
 
 <div class="wrap">
   <header class="top">
@@ -481,54 +467,18 @@ CHONG_EPS.forEach(ep => {
   }
 });
 
-let toastTimer = null;
-function showSaveToast(msg, isError = false) {
-  const toast = document.getElementById("save-toast");
-  if (!toast) return;
-  toast.textContent = msg;
-  toast.style.background = isError ? "#dc2626" : "#16a34a";
-  toast.style.display = "block";
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    toast.style.display = "none";
-  }, isError ? 4000 : 1800);
-}
-
-async function saveData(targetKey = null) {
+function saveData() {
+  const payload = {
+    setsData: setsData,
+    MC_SERVERS: MC_SERVERS,
+    CHONG_EPS: CHONG_EPS
+  };
   localStorage.setItem("local_setsData", JSON.stringify(setsData));
   localStorage.setItem("local_MC_SERVERS", JSON.stringify(MC_SERVERS));
   localStorage.setItem("local_CHONG_EPS", JSON.stringify(CHONG_EPS));
 
-  if (!window.dbRef || !window.firebaseRef || !window.firebaseSet) {
-    showSaveToast("서버 연결 대기 중... 잠시 후 다시 저장해 주세요.", true);
-    return;
-  }
-
-  window.isSavingData = true;
-  showSaveToast("서버 저장 중...", false);
-
-  try {
-    if (targetKey === "setsData") {
-      await window.firebaseSet(window.firebaseRef(window.dbRef, 'archiveData/setsData'), setsData);
-    } else if (targetKey === "MC_SERVERS") {
-      await window.firebaseSet(window.firebaseRef(window.dbRef, 'archiveData/MC_SERVERS'), MC_SERVERS);
-    } else if (targetKey === "CHONG_EPS") {
-      await window.firebaseSet(window.firebaseRef(window.dbRef, 'archiveData/CHONG_EPS'), CHONG_EPS);
-    } else {
-      await window.firebaseSet(window.firebaseRef(window.dbRef, 'archiveData'), {
-        setsData: setsData,
-        MC_SERVERS: MC_SERVERS,
-        CHONG_EPS: CHONG_EPS
-      });
-    }
-    showSaveToast("✓ 서버 저장 완료", false);
-  } catch (err) {
-    console.error("Firebase 저장 실패:", err);
-    showSaveToast("저장 실패: " + err.message, true);
-  } finally {
-    setTimeout(() => {
-      window.isSavingData = false;
-    }, 500);
+  if (window.dbRef && window.firebaseRef && window.firebaseSet) {
+    window.firebaseSet(window.firebaseRef(window.dbRef, 'archiveData'), payload).catch(err => console.error("Firebase 저장 실패:", err));
   }
 }
 
@@ -566,7 +516,9 @@ window.addEventListener("DOMContentLoaded", () => {
     sigBtn.addEventListener("mousedown", () => { pressTimer = setTimeout(() => { promptAdminLogin(); }, 1000); });
     sigBtn.addEventListener("mouseup", () => { clearTimeout(pressTimer); });
   }
-  render();
+  if (!window.dbRef) {
+    render();
+  }
 });
 
 function promptAdminLogin() {
@@ -717,14 +669,12 @@ function openAdminModal(target, idx = -1, copyIdx = -1) {
   document.getElementById("adminFormModal").style.display = "flex";
 }
 
-async function handleAdminFormSubmit(e) {
+function handleAdminFormSubmit(e) {
   e.preventDefault();
   const target = document.getElementById("afTarget").value;
   const idx = parseInt(document.getElementById("afIdx").value);
-  let targetKey = null;
 
   if (target === "record") {
-    targetKey = "setsData";
     const game = document.getElementById("afGame").value;
     const item = {
       date: document.getElementById("afDate").value,
@@ -765,7 +715,6 @@ async function handleAdminFormSubmit(e) {
     if (idx >= 0) setsData[idx] = { ...setsData[idx], ...item };
     else setsData.push(item);
   } else if (target === "chong") {
-    targetKey = "CHONG_EPS";
     const epNo = document.getElementById("afEpNo").value;
     const title = document.getElementById("afEpTitle").value;
     const dateStr = document.getElementById("afEpDate").value;
@@ -794,7 +743,6 @@ async function handleAdminFormSubmit(e) {
       });
     }
   } else if (target === "mc") {
-    targetKey = "MC_SERVERS";
     const item = {
       id: "mc-" + Date.now(),
       serverName: document.getElementById("afMcServer").value,
@@ -806,9 +754,9 @@ async function handleAdminFormSubmit(e) {
     else MC_SERVERS.push(item);
   }
 
+  saveData();
   closeModal("adminFormModal");
   render();
-  await saveData(targetKey);
 }
 
 function openSubAdminModal(parentId, type, ex1 = "", ex2 = "", ex3 = "", ex4 = "") {
@@ -957,17 +905,15 @@ function openSubAdminModal(parentId, type, ex1 = "", ex2 = "", ex3 = "", ex4 = "
   document.getElementById("adminSubModal").style.display = "flex";
 }
 
-async function handleSubFormSubmit(e) {
+function handleSubFormSubmit(e) {
   e.preventDefault();
   const parentId = document.getElementById("asParentId").value;
   const type = document.getElementById("asType").value;
   const ex1 = document.getElementById("asExtra1").value;
   const ex2 = document.getElementById("asExtra2").value;
   const ex3 = document.getElementById("asExtra3").value;
-  let targetKey = null;
 
   if (type === "chong-tab-add") {
-    targetKey = "CHONG_EPS";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
     if (epObj) {
       if (!epObj.tabs) epObj.tabs = [{ tabTitle: "본편", customTitle: "", desc: epObj.desc||"", sections: epObj.sections||[{ title: "", timelines: epObj.timeline||[] }] }];
@@ -977,31 +923,31 @@ async function handleSubFormSubmit(e) {
         desc: document.getElementById("asTabDesc").value,
         sections: [{ title: "", timelines: [{ text: "시작", url: "", spacing: 0, highlight: "" }] }]
       });
+      saveData();
     }
   } else if (type === "chong-tab-edit") {
-    targetKey = "CHONG_EPS";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
     if (epObj && epObj.tabs[ex1]) {
       epObj.tabs[ex1].tabTitle = document.getElementById("asTabTitle").value;
       epObj.tabs[ex1].customTitle = document.getElementById("asTabCustomTitle").value;
       epObj.tabs[ex1].desc = document.getElementById("asTabDesc").value;
+      saveData();
     }
   } else if (type === "chong-section-add") {
-    targetKey = "CHONG_EPS";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
     const tabIdx = parseInt(ex1, 10);
     if (epObj && epObj.tabs[tabIdx]) {
       if (!epObj.tabs[tabIdx].sections) epObj.tabs[tabIdx].sections = [];
       epObj.tabs[tabIdx].sections.push({ title: document.getElementById("asSecTitle").value, timelines: [] });
+      saveData();
     }
   } else if (type === "chong-section-edit") {
-    targetKey = "CHONG_EPS";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
     if (epObj && epObj.tabs[ex1] && epObj.tabs[ex1].sections[ex2]) {
       epObj.tabs[ex1].sections[ex2].title = document.getElementById("asSecTitle").value;
+      saveData();
     }
   } else if (type === "chong-timeline-add") {
-    targetKey = "CHONG_EPS";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
     const tabIdx = parseInt(ex1, 10);
     const secIdx = parseInt(ex2, 10);
@@ -1011,9 +957,9 @@ async function handleSubFormSubmit(e) {
       const highlight = document.getElementById("asChongHighlight").value;
       if (!epObj.tabs[tabIdx].sections[secIdx].timelines) epObj.tabs[tabIdx].sections[secIdx].timelines = [];
       epObj.tabs[tabIdx].sections[secIdx].timelines.push({ text, url, spacing: 0, highlight });
+      saveData();
     }
   } else if (type === "chong-timeline-edit") {
-    targetKey = "CHONG_EPS";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
     const tabIdx = parseInt(ex1, 10);
     const secIdx = parseInt(ex2, 10);
@@ -1023,53 +969,53 @@ async function handleSubFormSubmit(e) {
       item.text = document.getElementById("asChongText").value;
       item.url = document.getElementById("asChongUrl").value;
       item.highlight = document.getElementById("asChongHighlight").value;
+      saveData();
     }
   } else if (type === "mc-day") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === parentId);
     if (srv) {
       srv.days.push({ dayTitle: document.getElementById("asDayTitle").value, dateStr: document.getElementById("asDateStr").value, videos: [], sections: [{ title: "", timelines: [{text: "서버 접속", url: "", spacing: 0, highlight: "", bossItem: false, bossCount: 0}] }] });
+      saveData();
     }
   } else if (type === "mc-day-edit") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === parentId);
     if (srv && srv.days[ex1]) {
       srv.days[ex1].dayTitle = document.getElementById("asDayTitle").value;
       srv.days[ex1].dateStr = document.getElementById("asDateStr").value;
+      saveData();
     }
   } else if (type === "mc-video-add") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === parentId);
     const dayIdx = parseInt(ex1, 10);
     if (srv && srv.days[dayIdx]) {
       if (!srv.days[dayIdx].videos) srv.days[dayIdx].videos = [];
       srv.days[dayIdx].videos.push({ name: document.getElementById("asVidName").value, url: document.getElementById("asVidUrl").value });
+      saveData();
     }
   } else if (type === "mc-video-edit") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === parentId);
     const dayIdx = parseInt(ex1, 10);
     const vidIdx = parseInt(ex2, 10);
     if (srv && srv.days[dayIdx] && srv.days[dayIdx].videos[vidIdx]) {
       srv.days[dayIdx].videos[vidIdx].name = document.getElementById("asVidName").value;
       srv.days[dayIdx].videos[vidIdx].url = document.getElementById("asVidUrl").value;
+      saveData();
     }
   } else if (type === "mc-section-add") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === parentId);
     const dayIdx = parseInt(ex1, 10);
     if (srv && srv.days[dayIdx]) {
       if (!srv.days[dayIdx].sections) srv.days[dayIdx].sections = [];
       srv.days[dayIdx].sections.push({ title: document.getElementById("asSecTitle").value, timelines: [] });
+      saveData();
     }
   } else if (type === "mc-section-edit") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === parentId);
     if (srv && srv.days[ex1] && srv.days[ex1].sections[ex2]) {
       srv.days[ex1].sections[ex2].title = document.getElementById("asSecTitle").value;
+      saveData();
     }
   } else if (type === "mc-timeline-add") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === parentId);
     const dayIdx = parseInt(ex1, 10);
     const secIdx = parseInt(ex2, 10);
@@ -1082,9 +1028,9 @@ async function handleSubFormSubmit(e) {
 
       if (!srv.days[dayIdx].sections[secIdx].timelines) srv.days[dayIdx].sections[secIdx].timelines = [];
       srv.days[dayIdx].sections[secIdx].timelines.push({ text, url, spacing: 0, highlight, bossItem, bossCount });
+      saveData();
     }
   } else if (type === "mc-timeline-edit") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === parentId);
     const dayIdx = parseInt(ex1, 10);
     const secIdx = parseInt(ex2, 10);
@@ -1096,15 +1042,14 @@ async function handleSubFormSubmit(e) {
       item.highlight = document.getElementById("asTimelineHighlight").value;
       item.bossItem = document.getElementById("asBossItem") ? document.getElementById("asBossItem").checked : false;
       item.bossCount = document.getElementById("asBossCount") ? parseInt(document.getElementById("asBossCount").value, 10) || 1 : 0;
+      saveData();
     }
   }
-
   closeModal("adminSubModal");
   render();
-  if (targetKey) await saveData(targetKey);
 }
 
-async function copyTimelineItem(targetType, parentId, idx1, idx2, idx3) {
+function copyTimelineItem(targetType, parentId, idx1, idx2, idx3) {
   if (targetType === "chong") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
     if (epObj && epObj.tabs[idx1] && epObj.tabs[idx1].sections[idx2] && epObj.tabs[idx1].sections[idx2].timelines) {
@@ -1113,8 +1058,8 @@ async function copyTimelineItem(targetType, parentId, idx1, idx2, idx3) {
       if (!source) return;
       const cloned = JSON.parse(JSON.stringify(source));
       timelines.splice(idx3 + 1, 0, cloned);
+      saveData();
       render();
-      await saveData("CHONG_EPS");
     }
   } else if (targetType === "mc") {
     const srv = MC_SERVERS.find(s => s.id === parentId);
@@ -1124,13 +1069,13 @@ async function copyTimelineItem(targetType, parentId, idx1, idx2, idx3) {
       if (!source) return;
       const cloned = JSON.parse(JSON.stringify(source));
       timelines.splice(idx3 + 1, 0, cloned);
+      saveData();
       render();
-      await saveData("MC_SERVERS");
     }
   }
 }
 
-async function moveMcSection(serverId, dayIdx, secIdx, direction) {
+function moveMcSection(serverId, dayIdx, secIdx, direction) {
   const srv = MC_SERVERS.find(s => s.id === serverId);
   if (!srv || !srv.days[dayIdx] || !srv.days[dayIdx].sections) return;
   const sections = srv.days[dayIdx].sections;
@@ -1142,11 +1087,11 @@ async function moveMcSection(serverId, dayIdx, secIdx, direction) {
   sections[secIdx] = sections[targetIdx];
   sections[targetIdx] = temp;
 
+  saveData();
   render();
-  await saveData("MC_SERVERS");
 }
 
-async function moveTimelineItem(targetType, parentId, idx1, idx2, idx3, direction) {
+function moveTimelineItem(targetType, parentId, idx1, idx2, idx3, direction) {
   if (targetType === "chong") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
     if (epObj && epObj.tabs[idx1] && epObj.tabs[idx1].sections[idx2] && epObj.tabs[idx1].sections[idx2].timelines) {
@@ -1156,8 +1101,8 @@ async function moveTimelineItem(targetType, parentId, idx1, idx2, idx3, directio
       const temp = timelines[idx3];
       timelines[idx3] = timelines[targetIdx];
       timelines[targetIdx] = temp;
+      saveData();
       render();
-      await saveData("CHONG_EPS");
     }
   } else if (targetType === "mc") {
     const srv = MC_SERVERS.find(s => s.id === parentId);
@@ -1168,98 +1113,90 @@ async function moveTimelineItem(targetType, parentId, idx1, idx2, idx3, directio
       const temp = timelines[idx3];
       timelines[idx3] = timelines[targetIdx];
       timelines[targetIdx] = temp;
+      saveData();
       render();
-      await saveData("MC_SERVERS");
     }
   }
 }
 
-async function adjustSpacing(targetType, parentId, idx1, idx2, idx3, delta) {
+function adjustSpacing(targetType, parentId, idx1, idx2, idx3, delta) {
   if (targetType === "chong") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
     if (epObj && epObj.tabs[idx1] && epObj.tabs[idx1].sections[idx2] && epObj.tabs[idx1].sections[idx2].timelines[idx3]) {
       const item = epObj.tabs[idx1].sections[idx2].timelines[idx3];
       item.spacing = Math.max(0, (item.spacing || 0) + delta);
+      saveData();
       render();
-      await saveData("CHONG_EPS");
     }
   } else if (targetType === "mc") {
     const srv = MC_SERVERS.find(s => s.id === parentId);
     if (srv && srv.days[idx1] && srv.days[idx1].sections[idx2] && srv.days[idx1].sections[idx2].timelines[idx3]) {
       const item = srv.days[idx1].sections[idx2].timelines[idx3];
       item.spacing = Math.max(0, (item.spacing || 0) + delta);
+      saveData();
       render();
-      await saveData("MC_SERVERS");
     }
   }
 }
 
-async function deleteSubItem(target, id, idx1, idx2, idx3) {
+function deleteSubItem(target, id, idx1, idx2, idx3) {
   if (!confirm("해당 항목을 삭제하시겠습니까?")) return;
-  let targetKey = null;
-
   if (target === "chong-tab") {
-    targetKey = "CHONG_EPS";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(id));
     if (epObj && epObj.tabs) {
       if (epObj.tabs.length <= 1) { alert("최소 1개의 탭은 유지되어야 합니다."); return; }
       epObj.tabs.splice(idx1, 1);
     }
   } else if (target === "chong-section") {
-    targetKey = "CHONG_EPS";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(id));
     if (epObj && epObj.tabs[idx1] && epObj.tabs[idx1].sections) {
       epObj.tabs[idx1].sections.splice(idx2, 1);
     }
   } else if (target === "chong-timeline") {
-    targetKey = "CHONG_EPS";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(id));
     if (epObj && epObj.tabs[idx1] && epObj.tabs[idx1].sections[idx2]) {
       epObj.tabs[idx1].sections[idx2].timelines.splice(idx3, 1);
     }
   } else if (target === "mc-day") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === id);
     if (srv && srv.days) srv.days.splice(idx1, 1);
   } else if (target === "mc-video") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === id);
     if (srv && srv.days[idx1] && srv.days[idx1].videos) {
       srv.days[idx1].videos.splice(idx2, 1);
     }
   } else if (target === "mc-section") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === id);
     if (srv && srv.days[idx1] && srv.days[idx1].sections) {
       srv.days[idx1].sections.splice(idx2, 1);
     }
   } else if (target === "mc-timeline") {
-    targetKey = "MC_SERVERS";
     const srv = MC_SERVERS.find(s => s.id === id);
     if (srv && srv.days[idx1] && srv.days[idx1].sections[idx2]) {
       srv.days[idx1].sections[idx2].timelines.splice(idx3, 1);
     }
   }
+  saveData();
   render();
-  if (targetKey) await saveData(targetKey);
 }
 
-async function deleteItem(target, idx) {
+function deleteItem(target, idx) {
   if (!confirm("정말 삭제하시겠습니까?")) return;
-  let targetKey = null;
-  if (target === "record") { setsData.splice(idx, 1); targetKey = "setsData"; }
-  else if (target === "chong") { CHONG_EPS.splice(idx, 1); targetKey = "CHONG_EPS"; }
-  else if (target === "mc") { MC_SERVERS.splice(idx, 1); targetKey = "MC_SERVERS"; }
+  if (target === "record") setsData.splice(idx, 1);
+  else if (target === "chong") CHONG_EPS.splice(idx, 1);
+  else if (target === "mc") MC_SERVERS.splice(idx, 1);
+  saveData();
   render();
-  if (targetKey) await saveData(targetKey);
 }
 
 function renderHome() {
   return `
     <div class="block" style="align-items: center; justify-content: center; padding: 40px 0 50px; min-height: 420px;">
       
+      <!-- 상단 4개 아이콘 가로 정렬 (숲 방송국, 도튜브, 도밥천국, 일정표) -->
       <div style="display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; max-width: 650px;">
         
+        <!-- 숲 방송국 -->
         <a href="https://www.sooplive.com/station/dobby1031" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 76px; height: 76px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
@@ -1267,6 +1204,7 @@ function renderHome() {
           <span style="font-weight: 700; font-size: 13.5px; color: var(--page-fg);">숲 방송국</span>
         </a>
 
+        <!-- 도튜브 -->
         <a href="https://www.youtube.com/@d_obby" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 76px; height: 76px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#ffffff"></polygon></svg>
@@ -1274,6 +1212,7 @@ function renderHome() {
           <span style="font-weight: 700; font-size: 13.5px; color: var(--page-fg);">도튜브</span>
         </a>
 
+        <!-- 도밥천국 -->
         <a href="https://cafe.naver.com/jamdo" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 76px; height: 76px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
@@ -1281,6 +1220,7 @@ function renderHome() {
           <span style="font-weight: 700; font-size: 13.5px; color: var(--page-fg);">도밥천국</span>
         </a>
 
+        <!-- 일정표 (달력 모양 심볼) -->
         <a href="https://yoonseul-71.github.io/dohyeon_calendar/" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 76px; height: 76px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -1290,10 +1230,13 @@ function renderHome() {
 
       </div>
 
+      <!-- 중간 구분선 및 여백 (상하 간격 균일화) -->
       <div style="width: 100%; max-width: 420px; border-top: 1px dashed var(--line); margin: 24px 0;"></div>
 
+      <!-- 하단 이모티콘 2개 완벽한 수평 정렬 컨테이너 -->
       <div style="display: flex; gap: 40px; justify-content: center; align-items: flex-start; width: 100%;">
         
+        <!-- 도현 이모티콘 -->
         <a href="https://ogqmarket.sooplive.com/emoticon/63fee49b8e6ff" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; width: 110px; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 66px; height: 66px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
@@ -1301,6 +1244,7 @@ function renderHome() {
           <span style="font-weight: 700; font-size: 12.5px; color: var(--page-muted); text-align: center; white-space: nowrap;">도현 이모티콘</span>
         </a>
 
+        <!-- 도현 움직이는 이모티콘 -->
         <a href="https://ogqmarket.sooplive.com/emoticon/65c3ea120a90d" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; width: 110px; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 66px; height: 66px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" fill="#ffffff"></polygon></svg>
@@ -2016,6 +1960,11 @@ function render() {
 }
 
 window.addEventListener("hashchange", render);
+window.addEventListener("DOMContentLoaded", () => {
+  if (!window.dbRef) {
+    render();
+  }
+});
 </script>
 
 </body>
