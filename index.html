@@ -271,7 +271,7 @@ footer.bottom-footer {
 
 #save-toast {
   position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
-  background: #16a34a; color: #fff; padding: 10px 22px; border-radius: 999px;
+  background: #dc2626; color: #fff; padding: 10px 22px; border-radius: 999px;
   font-weight: bold; font-size: 13.5px; z-index: 2000; display: none;
   box-shadow: 0 4px 14px rgba(0,0,0,0.2);
 }
@@ -279,7 +279,7 @@ footer.bottom-footer {
 </head>
 <body>
 
-<div id="save-toast">✓ 서버 저장 완료</div>
+<div id="save-toast">저장 오류</div>
 
 <div class="wrap">
   <header class="top">
@@ -483,15 +483,16 @@ CHONG_EPS.forEach(ep => {
 
 let toastTimer = null;
 function showSaveToast(msg, isError = false) {
+  if (!isError) return;
   const toast = document.getElementById("save-toast");
   if (!toast) return;
   toast.textContent = msg;
-  toast.style.background = isError ? "#dc2626" : "#16a34a";
+  toast.style.background = "#dc2626";
   toast.style.display = "block";
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toast.style.display = "none";
-  }, isError ? 4000 : 1800);
+  }, 4000);
 }
 
 async function saveData(targetKey = null) {
