@@ -54,20 +54,14 @@
 <style>
 @font-face {
   font-family: 'GmarketSans';
-  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
-  font-weight: 300;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'GmarketSans';
-  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
-  font-weight: 500;
-  font-style: normal;
-}
-@font-face {
-  font-family: 'GmarketSans';
   src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
   font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'NostalgicGellyRoll';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-1@1.0/Griun_Gellyroll-Rg.woff2') format('woff2');
+  font-weight: normal;
   font-style: normal;
 }
 
@@ -104,26 +98,26 @@
 
   --box-pastel-violet: #f3e8ff;
   
-  --font-body: 'GmarketSans', "Noto Sans KR", system-ui, sans-serif;
-  --font-title: 'GmarketSans', "Gowun Dodum", sans-serif;
+  --font-body: 'NostalgicGellyRoll', "Noto Sans KR", system-ui, sans-serif;
+  --font-header-main: 'GmarketSans', "Noto Sans KR", sans-serif;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--font-body); font-size: 13.5px; line-height: 1.5; padding: 28px 16px 56px; font-weight: 500; }
+body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; padding: 28px 16px 56px; font-weight: normal; }
 
 .wrap { max-width: 1090px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
 a { color: inherit; text-decoration: none; }
 
 header.top { display: flex; justify-content: space-between; align-items: flex-end; }
-h1 { margin: 0; font-family: var(--font-body); font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: #12161c; }
+h1 { margin: 0; font-family: var(--font-header-main); font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: #12161c; }
 
 .nav-bar-container { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); flex-wrap: nowrap; gap: 10px; overflow: hidden; }
 nav.bar { display: flex; align-items: flex-end; gap: 6px; padding-left: 10px; border-bottom: 0; width: 100%; overflow-x: auto; overflow-y: hidden; -ms-overflow-style: none; scrollbar-width: none; }
 nav.bar::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 nav.bar a {
-  position: relative; display: inline-flex; align-items: center; padding: 9px 22px 7px;
-  border-radius: 8px 8px 0 0; font-weight: 700; font-size: 14.5px;
+  position: relative; display: inline-flex; align-items: center; padding: 8px 22px;
+  border-radius: 8px 8px 0 0; font-weight: 700; font-size: 16px;
   background: var(--note); color: var(--note-ink); border: 1.5px solid var(--note-edge); border-bottom: 0;
   box-shadow: 0 -2px 5px rgba(0,0,0,0.05); transform-origin: 50% 100%; transform: rotate(var(--tilt, 0deg)) translateY(2px);
   white-space: nowrap;
@@ -139,7 +133,7 @@ nav.bar a[data-cat="mc"] { --note: var(--sky-bg); --note-ink: var(--sky-ink); --
 nav.bar a[data-cat="chong"] { --note: var(--violet-bg); --note-ink: var(--violet-ink); --note-edge: var(--violet-line); --tilt: 1.2deg; }
 
 nav.bar a[aria-current="page"] {
-  z-index: 1; transform: none; padding-top: 11px; padding-bottom: 9px; margin-bottom: -1px;
+  z-index: 1; transform: none; padding-top: 10px; padding-bottom: 9px; margin-bottom: -1px;
   border-color: var(--line); border-bottom: 1px solid var(--panel); background: var(--panel); color: var(--page-fg);
 }
 
@@ -147,31 +141,31 @@ nav.bar a[aria-current="page"] {
 .block { display: flex; flex-direction: column; gap: 20px; }
 
 .game-tabs { display: flex; gap: 8px; margin-bottom: 2px; flex-wrap: wrap; }
-.game-tab-btn { font: inherit; font-size: 14px; font-weight: bold; padding: 7px 18px 5px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; }
+.game-tab-btn { font: inherit; font-size: 15.5px; font-weight: bold; padding: 6px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; }
 .game-tab-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 .subnav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.subnav a { padding: 5px 14px 3px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--page-fg); font-size: 13px; cursor: pointer; }
+.subnav a { padding: 4px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--page-fg); font-size: 14.5px; cursor: pointer; }
 .subnav a[aria-current="page"] { background: var(--neutral-bg); border-color: var(--accent); color: var(--page-fg); font-weight: 700; }
-.subnav .n { font-weight: 700; opacity: 0.7; margin-left: 4px; }
+.subnav .n { font-weight: 700; opacity: 0.75; margin-left: 4px; }
 
-h2 { margin: 0; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+h2 { margin: 0; font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 
 .stats { display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; }
-.stat .k { font-size: 12px; color: var(--page-muted); display: block; }
-.stat .v { font-weight: 700; font-size: 22px; }
+.stat .k { font-size: 13.5px; color: var(--page-muted); display: block; }
+.stat .v { font-weight: 700; font-size: 24px; }
 
 .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 .month { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: var(--surface); margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
-.month summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding: 12px 18px 10px; background: #eef3fc; color: #1a365d; font-weight: bold; flex-wrap: wrap; border-bottom: 1px solid #cbd5e1; }
+.month summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding: 11px 18px; background: #eef3fc; color: #1a365d; font-weight: bold; flex-wrap: wrap; border-bottom: 1px solid #cbd5e1; }
 .month summary::-webkit-details-marker { display: none; }
-.month .m-title { font-weight: 700; font-size: 16px; color: #1e40af; }
-.month .m-meta { font-size: 13px; opacity: 0.85; font-weight: 500; }
+.month .m-title { font-weight: 700; font-size: 17.5px; color: #1e40af; }
+.month .m-meta { font-size: 14.5px; opacity: 0.85; font-weight: normal; }
 .month .seg { margin-left: 10px; display: inline-flex; border: 1px solid #cbd5e0; border-radius: 999px; overflow: hidden; background: #fff; }
-.month .seg button { font: inherit; font-size: 11px; padding: 3px 10px 2px; border: 0; background: transparent; cursor: pointer; }
+.month .seg button { font: inherit; font-size: 12.5px; padding: 2px 10px; border: 0; background: transparent; cursor: pointer; }
 .month .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: bold; }
-.month .rate-box { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.month .rate-box { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 15px; }
 .month .bar { width: 100px; height: 8px; border-radius: 4px; background: var(--loss-bg); overflow: hidden; }
 .month .bar b { display: block; height: 100%; background: var(--win); }
 
@@ -180,17 +174,18 @@ h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; backgro
 table.record-table { border-collapse: collapse; width: 100%; min-width: 720px; }
 table.record-table th,
 table.record-table td {
-  padding: 10px 10px 8px;
+  padding: 9px 10px;
   text-align: center;
   vertical-align: middle;
   border-right: 1px solid #e2e8f0;
+  font-size: 15px;
 }
 table.record-table th:last-child,
 table.record-table td:last-child {
   border-right: none;
 }
 table.record-table th {
-  font-size: 12px;
+  font-size: 13.5px;
   color: #475569;
   font-weight: 700;
   background: #f8fafc;
@@ -206,18 +201,19 @@ tbody tr.detail-dropdown-row td {
   border-bottom: 2px solid #94a3b8;
   padding: 16px 20px;
   text-align: left;
+  font-size: 14.5px;
 }
 
 tbody tr:hover:not(.detail-dropdown-row) td:not(.res-cell-w):not(.res-cell-l):not(.res-cell-d):not(.res-cell-none) {
   background: #f8fafc;
 }
-td.mono { font-weight: 500; }
+td.mono { font-weight: normal; }
 
 /* 승/패 결과 칸 전체 색상 */
 td.res-cell-w { background-color: #dbeafe !important; color: #1e40af; font-weight: 700; }
 td.res-cell-l { background-color: #ffe4e6 !important; color: #be123c; font-weight: 700; }
 td.res-cell-d { background-color: #f1f5f9 !important; color: #475569; font-weight: 700; }
-td.res-cell-none { background-color: #f8fafc !important; color: #94a3b8; font-weight: 500; }
+td.res-cell-none { background-color: #f8fafc !important; color: #94a3b8; font-weight: normal; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 15px; }
 .card {
@@ -231,20 +227,20 @@ td.res-cell-none { background-color: #f8fafc !important; color: #94a3b8; font-we
 
 .card-corner-tag {
   position: absolute; top: 0; right: 0;
-  font-size: 12px; font-weight: bold; padding: 6px 14px 4px;
+  font-size: 13.5px; font-weight: bold; padding: 5px 14px;
   border-bottom-left-radius: 10px; border: 1.5px solid var(--tag-border, var(--line));
   background: var(--tag-bg, #f5f5f5); color: var(--tag-ink, #333); border-top: 0; border-right: 0;
 }
 
 .card-content-area { margin-top: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.card-title { font-size: 19px; font-weight: 700; color: #12161c; margin-bottom: 4px; }
-.card-sub { font-size: 13px; color: var(--page-muted); }
-.card-footer-link { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding-top: 12px; font-size: 13px; font-weight: bold; }
+.card-title { font-size: 21px; font-weight: 700; color: #12161c; margin-bottom: 4px; }
+.card-sub { font-size: 14.5px; color: var(--page-muted); }
+.card-footer-link { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding-top: 12px; font-size: 14.5px; font-weight: bold; }
 .card-admin-btns { position: absolute; bottom: 16px; right: 16px; display: flex; gap: 4px; z-index: 2; }
 
 .day-tabs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
   gap: 10px;
   margin-bottom: 15px;
 }
@@ -256,7 +252,7 @@ td.res-cell-none { background-color: #f8fafc !important; color: #94a3b8; font-we
   background: var(--surface);
   font-weight: bold;
   cursor: pointer;
-  font-size: 13.5px;
+  font-size: 14.5px;
   width: 100%;
   height: 100%;
   text-align: left;
@@ -267,6 +263,7 @@ td.res-cell-none { background-color: #f8fafc !important; color: #94a3b8; font-we
   box-sizing: border-box;
   box-shadow: 0 2px 4px rgba(0,0,0,0.02);
   color: #1e3a8a;
+  font-family: var(--font-body);
 }
 .day-tab-btn[aria-selected="true"] { background: #bfdbfe; border-color: #2563eb; color: #1e3a8a; }
 
@@ -275,19 +272,19 @@ td.res-cell-none { background-color: #f8fafc !important; color: #94a3b8; font-we
 
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
 .light-modal { background: var(--panel); color: var(--page-fg); border-radius: 12px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; padding: 24px; border: 2px solid #12161c; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
-.light-modal h3 { margin-top: 0; font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+.light-modal h3 { margin-top: 0; font-size: 20px; border-bottom: 1px solid var(--line); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
 .light-modal .close-btn { cursor: pointer; border: 0; background: transparent; font-size: 20px; }
-.light-modal label { display: block; font-size: 12px; font-weight: bold; color: var(--page-muted); margin-bottom: 4px; margin-top: 10px; }
-.light-modal input, .light-modal select, .light-modal textarea { width: 100%; font: inherit; padding: 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--page-fg); }
+.light-modal label { display: block; font-size: 13.5px; font-weight: bold; color: var(--page-muted); margin-bottom: 4px; margin-top: 10px; }
+.light-modal input, .light-modal select, .light-modal textarea { width: 100%; font: inherit; padding: 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--page-fg); font-size: 14.5px; }
 .light-modal .btn-group { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
-.light-modal .btn-save { background: var(--accent); color: var(--accent-ink); border: 0; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; }
-.light-modal .btn-cancel { background: var(--neutral-bg); color: var(--page-fg); border: 0; padding: 10px 16px; border-radius: 6px; cursor: pointer; }
+.light-modal .btn-save { background: var(--accent); color: var(--accent-ink); border: 0; padding: 9px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; font-family: var(--font-body); font-size: 15px; }
+.light-modal .btn-cancel { background: var(--neutral-bg); color: var(--page-fg); border: 0; padding: 9px 16px; border-radius: 6px; cursor: pointer; font-family: var(--font-body); font-size: 15px; }
 
 .text-pre { white-space: pre-wrap; word-break: break-all; }
 
 .ep-detail-wrap { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
 .ep-box { border: 2px solid #12161c; border-radius: 12px; padding: 20px; background: var(--surface); position: relative; overflow: hidden; }
-.ep-box-title { font-size: 15px; font-weight: bold; color: var(--page-fg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.ep-box-title { font-size: 17px; font-weight: bold; color: var(--page-fg); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 .ep-box-title-line { margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .ep-box-title.notice-header {
   background-color: #fef9c3;
@@ -296,7 +293,7 @@ td.res-cell-none { background-color: #f8fafc !important; color: #94a3b8; font-we
   border-bottom: 1px solid #fde047;
 }
 .timeline-clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.timeline-clean li { font-size: 14px; display: flex; align-items: center; justify-content: space-between; color: #000; flex-wrap: wrap; gap: 6px; }
+.timeline-clean li { font-size: 15.5px; display: flex; align-items: center; justify-content: space-between; color: #000; flex-wrap: wrap; gap: 6px; }
 .timeline-clean a { color: #000; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
 .timeline-clean a:hover { text-decoration: underline; }
 .timeline-clean .arrow { color: var(--violet-ink); font-weight: bold; }
@@ -304,22 +301,22 @@ td.res-cell-none { background-color: #f8fafc !important; color: #94a3b8; font-we
 footer.bottom-footer {
   margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
   display: flex; justify-content: space-between; align-items: flex-start;
-  font-size: 11.5px; color: var(--page-muted); line-height: 1.6; flex-wrap: wrap; gap: 12px;
+  font-size: 13px; color: var(--page-muted); line-height: 1.6; flex-wrap: wrap; gap: 12px;
 }
 .footer-signature {
   font-weight: 700; color: var(--page-muted); cursor: default; user-select: none;
   -webkit-user-select: none; touch-action: manipulation;
 }
 
-#admin-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #18181b; color: #fff; padding: 10px 24px; display: none; justify-content: space-between; align-items: center; z-index: 999; font-weight: bold; flex-wrap: wrap; gap: 8px; }
-#admin-bar button { background: #ef4444; color: #fff; border: 0; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
-.btn-btn { font: inherit; font-size: 11.5px; padding: 4px 8px 2px; border-radius: 6px; cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); }
-.btn-accent { background: var(--accent); color: #fff; border: 0; padding: 9px 16px 7px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+#admin-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #18181b; color: #fff; padding: 10px 24px; display: none; justify-content: space-between; align-items: center; z-index: 999; font-weight: bold; flex-wrap: wrap; gap: 8px; font-size: 14.5px; }
+#admin-bar button { background: #ef4444; color: #fff; border: 0; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-family: var(--font-body); }
+.btn-btn { font: inherit; font-size: 12.5px; padding: 3px 8px; border-radius: 6px; cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); }
+.btn-accent { background: var(--accent); color: #fff; border: 0; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; font-family: var(--font-body); font-size: 14.5px; }
 
 #save-toast {
   position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
   background: #dc2626; color: #fff; padding: 10px 22px; border-radius: 999px;
-  font-weight: bold; font-size: 13.5px; z-index: 2000; display: none;
+  font-weight: bold; font-size: 14.5px; z-index: 2000; display: none;
   box-shadow: 0 4px 14px rgba(0,0,0,0.2);
 }
 </style>
@@ -1311,28 +1308,28 @@ function renderHome() {
           <div style="width: 76px; height: 76px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
           </div>
-          <span style="font-weight: 700; font-size: 13.5px; color: var(--page-fg);">숲 방송국</span>
+          <span style="font-weight: 700; font-size: 15px; color: var(--page-fg);">숲 방송국</span>
         </a>
 
         <a href="https://www.youtube.com/@d_obby" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 76px; height: 76px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#ffffff"></polygon></svg>
           </div>
-          <span style="font-weight: 700; font-size: 13.5px; color: var(--page-fg);">도튜브</span>
+          <span style="font-weight: 700; font-size: 15px; color: var(--page-fg);">도튜브</span>
         </a>
 
         <a href="https://cafe.naver.com/jamdo" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 76px; height: 76px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
           </div>
-          <span style="font-weight: 700; font-size: 13.5px; color: var(--page-fg);">도밥천국</span>
+          <span style="font-weight: 700; font-size: 15px; color: var(--page-fg);">도밥천국</span>
         </a>
 
         <a href="https://yoonseul-71.github.io/dohyeon_calendar/" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 76px; height: 76px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
           </div>
-          <span style="font-weight: 700; font-size: 13.5px; color: var(--page-fg);">일정표</span>
+          <span style="font-weight: 700; font-size: 15px; color: var(--page-fg);">일정표</span>
         </a>
 
       </div>
@@ -1341,18 +1338,18 @@ function renderHome() {
 
       <div style="display: flex; gap: 40px; justify-content: center; align-items: flex-start; width: 100%;">
         
-        <a href="https://ogqmarket.sooplive.com/emoticon/63fee49b8e6ff" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; width: 110px; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <a href="https://ogqmarket.sooplive.com/emoticon/63fee49b8e6ff" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; width: 115px; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 66px; height: 66px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
           </div>
-          <span style="font-weight: 700; font-size: 12.5px; color: var(--page-muted); text-align: center; white-space: nowrap;">도현 이모티콘</span>
+          <span style="font-weight: 700; font-size: 14px; color: var(--page-muted); text-align: center; white-space: nowrap;">도현 이모티콘</span>
         </a>
 
-        <a href="https://ogqmarket.sooplive.com/emoticon/65c3ea120a90d" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; width: 110px; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+        <a href="https://ogqmarket.sooplive.com/emoticon/65c3ea120a90d" target="_blank" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; width: 115px; transition: transform 0.15s ease;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
           <div style="width: 66px; height: 66px; border-radius: 50%; background: #18181b; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3" fill="#ffffff"></polygon></svg>
           </div>
-          <span style="font-weight: 700; font-size: 12.5px; color: var(--page-muted); text-align: center; white-space: nowrap;">움직이는 이모티콘</span>
+          <span style="font-weight: 700; font-size: 14px; color: var(--page-muted); text-align: center; white-space: nowrap;">움직이는 이모티콘</span>
         </a>
 
       </div>
@@ -1465,7 +1462,7 @@ function renderRecords() {
         `).join('');
 
         detailHtml = `
-          <div style="font-weight:bold; font-size:14px; margin-bottom:8px; color:var(--page-fg);">멤버 순수킬 기록</div>
+          <div style="font-weight:bold; font-size:15px; margin-bottom:8px; color:var(--page-fg);">멤버 순수킬 기록</div>
           <div class="scrim-detail-box" style="margin-bottom:0;">
             <table class="lol-match-table"><tbody>${rowsTrs || '<tr><td colspan="2" style="text-align:center; padding:20px; color:#888;">상세 멤버 기록이 없습니다.</td></tr>'}</tbody></table>
           </div>
@@ -1490,9 +1487,9 @@ function renderRecords() {
         const parts = r.score.split(':').map(p => parseInt(p.trim(), 10));
         if (!isNaN(parts[0]) && !isNaN(parts[1])) {
           if (parts[0] > parts[1]) {
-            formattedScore = `<span style="font-weight:700; color:#1d4ed8;">${parts[0]}</span>:<span style="font-weight:500; color:#be123c;">${parts[1]}</span>`;
+            formattedScore = `<span style="font-weight:700; color:#1d4ed8;">${parts[0]}</span>:<span style="font-weight:normal; color:#be123c;">${parts[1]}</span>`;
           } else if (parts[0] < parts[1]) {
-            formattedScore = `<span style="font-weight:500; color:#be123c;">${parts[0]}</span>:<span style="font-weight:700; color:#1d4ed8;">${parts[1]}</span>`;
+            formattedScore = `<span style="font-weight:normal; color:#be123c;">${parts[0]}</span>:<span style="font-weight:700; color:#1d4ed8;">${parts[1]}</span>`;
           } else {
             formattedScore = `<span>${r.score}</span>`;
           }
@@ -1572,7 +1569,7 @@ function renderRecords() {
     <div class="block">
       <div>
         <div class="game-tabs">${gameTabsHtml}</div>
-        <div style="font-size:11.5px; color:var(--page-muted); margin-top:6px; line-height:1.4;">
+        <div style="font-size:13px; color:var(--page-muted); margin-top:6px; line-height:1.45;">
           모든 전적은 하나의 세트씩 각각 기록되며 승률은 세트를 기준으로 계산됩니다 (후열 범찾 포함)<br>
           하나의 ${noticeModeText}의 최종 승/패 결과에 따라 계산되지 않습니다
         </div>
@@ -1581,8 +1578,8 @@ function renderRecords() {
       <div class="toolbar" style="align-items:center;">
         <div class="subnav" style="margin:0;">${yearTabsHtml}</div>
         <div class="seg" style="display:inline-flex; border:1px solid #cbd5e0; border-radius:999px; overflow:hidden; background:var(--surface);">
-          <button type="button" onclick="setGlobalMonthSort('asc')" style="font:inherit; font-size:12px; padding:5px 14px 3px; border:0; background:${S.globalMonthSort==='asc'?'var(--accent)':'transparent'}; color:${S.globalMonthSort==='asc'?'#fff':'var(--page-fg)'}; font-weight:bold; cursor:pointer;">오래된순</button>
-          <button type="button" onclick="setGlobalMonthSort('desc')" style="font:inherit; font-size:12px; padding:5px 14px 3px; border:0; background:${S.globalMonthSort==='desc'?'var(--accent)':'transparent'}; color:${S.globalMonthSort==='desc'?'#fff':'var(--page-fg)'}; font-weight:bold; cursor:pointer;">최신순</button>
+          <button type="button" onclick="setGlobalMonthSort('asc')" style="font:inherit; font-size:13.5px; padding:4px 14px; border:0; background:${S.globalMonthSort==='asc'?'var(--accent)':'transparent'}; color:${S.globalMonthSort==='asc'?'#fff':'var(--page-fg)'}; font-weight:bold; cursor:pointer;">오래된순</button>
+          <button type="button" onclick="setGlobalMonthSort('desc')" style="font:inherit; font-size:13.5px; padding:4px 14px; border:0; background:${S.globalMonthSort==='desc'?'var(--accent)':'transparent'}; color:${S.globalMonthSort==='desc'?'#fff':'var(--page-fg)'}; font-weight:bold; cursor:pointer;">최신순</button>
         </div>
       </div>
       <div class="subnav" style="margin-top:-6px;">${subnavHtml}</div>
@@ -1622,8 +1619,8 @@ function renderChongList() {
         <div class="toolbar" style="align-items:center;">
           <h2>총겜동</h2>
           <div class="seg" style="display:inline-flex; border:1.5px solid var(--violet-line); border-radius:999px; overflow:hidden; background:var(--surface);">
-            <button type="button" onclick="setChongSort('old')" style="font:inherit; font-size:12px; padding:4px 12px 2px; border:0; background:${S.chongSort==='old'?'var(--violet)':'transparent'}; color:${S.chongSort==='old'?'#ffffff':'var(--violet-ink)'}; font-weight:bold; cursor:pointer;">오래된순</button>
-            <button type="button" onclick="setChongSort('latest')" style="font:inherit; font-size:12px; padding:4px 12px 2px; border:0; background:${S.chongSort==='latest'?'var(--violet)':'transparent'}; color:${S.chongSort==='latest'?'#ffffff':'var(--violet-ink)'}; font-weight:bold; cursor:pointer;">최신순</button>
+            <button type="button" onclick="setChongSort('old')" style="font:inherit; font-size:13.5px; padding:3px 12px; border:0; background:${S.chongSort==='old'?'var(--violet)':'transparent'}; color:${S.chongSort==='old'?'#ffffff':'var(--violet-ink)'}; font-weight:bold; cursor:pointer;">오래된순</button>
+            <button type="button" onclick="setChongSort('latest')" style="font:inherit; font-size:13.5px; padding:3px 12px; border:0; background:${S.chongSort==='latest'?'var(--violet)':'transparent'}; color:${S.chongSort==='latest'?'#ffffff':'var(--violet-ink)'}; font-weight:bold; cursor:pointer;">최신순</button>
           </div>
         </div>
       </div>
@@ -1654,7 +1651,7 @@ function renderChongList() {
                 <div class="card-footer-link" style="color: var(--violet-ink); justify-content: space-between;">
                   <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                     ${subTabs.map(st => `
-                      <span style="font-size:11.5px; font-weight:bold; background:var(--violet-bg); color:var(--violet-ink); border:1px solid var(--violet-line); padding:4px 10px 2px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;">
+                      <span style="font-size:13px; font-weight:bold; background:var(--violet-bg); color:var(--violet-ink); border:1px solid var(--violet-line); padding:3px 10px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;">
                         <span>${st.tabTitle}</span>
                         ${st.customTitle ? `<span style="color:var(--violet-line); font-weight:700;">${st.customTitle}</span>` : ''}
                       </span>
@@ -1705,16 +1702,16 @@ function renderChongDetail(epNo, tabIdx = 0) {
 
       <div class="day-tabs" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         ${epObj.tabs.map((t, idx) => `
-          <button class="day-tab-btn" style="width:auto; border:1.5px solid ${idx===tabIdx?'var(--violet)':'var(--line)'}; background:${idx===tabIdx?'var(--violet-bg)':'transparent'}; color:${idx===tabIdx?'var(--violet-ink)':'inherit'}; display:inline-flex; align-items:center; justify-content:center; padding:8px 18px 6px; border-radius:999px;" onclick="location.hash='#chong-${epObj.ep}-t${idx}'" ${idx === tabIdx ? 'aria-selected="true"' : ''}>
+          <button class="day-tab-btn" style="width:auto; border:1.5px solid ${idx===tabIdx?'var(--violet)':'var(--line)'}; background:${idx===tabIdx?'var(--violet-bg)':'transparent'}; color:${idx===tabIdx?'var(--violet-ink)':'inherit'}; display:inline-flex; align-items:center; justify-content:center; padding:7px 18px; border-radius:999px;" onclick="location.hash='#chong-${epObj.ep}-t${idx}'" ${idx === tabIdx ? 'aria-selected="true"' : ''}>
             ${t.tabTitle}
           </button>
         `).join('')}
-        ${isAdmin ? `<button class="btn-accent" style="background:var(--violet); color:#fff; border-radius:999px; padding:8px 18px 6px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-tab-add')">+ 서브 탭 추가</button>` : ''}
+        ${isAdmin ? `<button class="btn-accent" style="background:var(--violet); color:#fff; border-radius:999px; padding:7px 18px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-tab-add')">+ 서브 탭 추가</button>` : ''}
       </div>
 
       <div style="background:var(--box-pastel-violet); border:1.5px solid var(--violet-line); border-radius:10px; padding:16px 20px; margin-top:2px; color:var(--violet-ink);">
-        <div style="font-size:13px; font-weight:bold; margin-bottom:8px;">[${curTab.tabTitle}]</div>
-        <div class="text-pre" style="font-size:14.5px; line-height:1.6; color:var(--page-fg);">${curTab.desc || '등록된 설명이 없습니다.'}</div>
+        <div style="font-size:14.5px; font-weight:bold; margin-bottom:8px;">[${curTab.tabTitle}]</div>
+        <div class="text-pre" style="font-size:16px; line-height:1.6; color:var(--page-fg);">${curTab.desc || '등록된 설명이 없습니다.'}</div>
       </div>
 
       <div class="ep-detail-wrap">
@@ -1740,13 +1737,13 @@ function renderChongDetail(epNo, tabIdx = 0) {
                     </div>
                     <div style="display:flex; align-items:center; gap:4px;">
                       ${isAdmin ? `
-                        <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="moveTimelineItem('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, -1)" ${tIdx === 0 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▲</button>
-                        <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="moveTimelineItem('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, 1)" ${tIdx === sec.timelines.length - 1 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▼</button>
-                        <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="adjustSpacing('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, 1)">＋</button>
-                        <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="adjustSpacing('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, -1)">－</button>
-                        <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-timeline-edit', ${tabIdx}, ${sIdx}, ${tIdx})">수정</button>
-                        <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="copyTimelineItem('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx})">복사</button>
-                        <button class="btn-btn" style="padding:1px 5px; font-size:11px; color:red;" onclick="deleteSubItem('chong-timeline', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx})">삭제</button>
+                        <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="moveTimelineItem('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, -1)" ${tIdx === 0 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▲</button>
+                        <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="moveTimelineItem('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, 1)" ${tIdx === sec.timelines.length - 1 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▼</button>
+                        <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="adjustSpacing('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, 1)">＋</button>
+                        <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="adjustSpacing('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, -1)">－</button>
+                        <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-timeline-edit', ${tabIdx}, ${sIdx}, ${tIdx})">수정</button>
+                        <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="copyTimelineItem('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx})">복사</button>
+                        <button class="btn-btn" style="padding:1px 5px; font-size:12px; color:red;" onclick="deleteSubItem('chong-timeline', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx})">삭제</button>
                       ` : ''}
                     </div>
                   </div>
@@ -1762,9 +1759,9 @@ function renderChongDetail(epNo, tabIdx = 0) {
                 <span>${hasTitle ? sec.title : ''}</span>
                 ${isAdmin ? `
                   <div style="display:flex; gap:6px; align-items:center; margin-left:auto;">
-                    <button class="btn-btn" style="font-size:11px; padding:3px 8px; background:var(--violet-bg); color:var(--violet-ink); border-color:var(--violet-line); font-weight:bold;" onclick="openSubAdminModal('${epObj.ep}', 'chong-timeline-add', ${tabIdx}, ${sIdx})">+ 추가</button>
-                    <button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-section-edit', ${tabIdx}, ${sIdx})">제목 수정</button>
-                    <button class="btn-btn" style="font-size:11px; padding:2px 6px; color:red;" onclick="deleteSubItem('chong-section', '${epObj.ep}', ${tabIdx}, ${sIdx})">삭제</button>
+                    <button class="btn-btn" style="font-size:12px; padding:3px 8px; background:var(--violet-bg); color:var(--violet-ink); border-color:var(--violet-line); font-weight:bold;" onclick="openSubAdminModal('${epObj.ep}', 'chong-timeline-add', ${tabIdx}, ${sIdx})">+ 추가</button>
+                    <button class="btn-btn" style="font-size:12px; padding:2px 6px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-section-edit', ${tabIdx}, ${sIdx})">제목 수정</button>
+                    <button class="btn-btn" style="font-size:12px; padding:2px 6px; color:red;" onclick="deleteSubItem('chong-section', '${epObj.ep}', ${tabIdx}, ${sIdx})">삭제</button>
                   </div>
                 ` : ''}
               </div>
@@ -1777,7 +1774,7 @@ function renderChongDetail(epNo, tabIdx = 0) {
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 30px; flex-wrap: wrap;">
         <div>
           ${prevEp ? `
-            <a href="#chong-${prevEp.ep}" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px 10px; border: 1.5px solid var(--violet-line); background: var(--surface); color: var(--violet-ink); border-radius: 10px; font-weight: bold; text-decoration: none;">
+            <a href="#chong-${prevEp.ep}" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border: 1.5px solid var(--violet-line); background: var(--surface); color: var(--violet-ink); border-radius: 10px; font-weight: bold; text-decoration: none; font-size: 15px;">
               <span>←</span>
               <span>Ep. ${prevEp.ep} 보기</span>
             </a>
@@ -1785,7 +1782,7 @@ function renderChongDetail(epNo, tabIdx = 0) {
         </div>
         <div>
           ${nextEp ? `
-            <a href="#chong-${nextEp.ep}" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px 10px; border: 1.5px solid var(--violet-line); background: var(--surface); color: var(--violet-ink); border-radius: 10px; font-weight: bold; text-decoration: none;">
+            <a href="#chong-${nextEp.ep}" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border: 1.5px solid var(--violet-line); background: var(--surface); color: var(--violet-ink); border-radius: 10px; font-weight: bold; text-decoration: none; font-size: 15px;">
               <span>Ep. ${nextEp.ep} 보기</span>
               <span>→</span>
             </a>
@@ -1831,8 +1828,8 @@ function renderMinecraft(subId, dayIndex = 0) {
             ${srv.days.map((d, idx) => `
               <div style="display:inline-flex; align-items:center; background:#fff; border:1.5px solid #2563eb; border-radius:10px; width:100%; overflow:hidden;">
                 <button class="day-tab-btn" style="background:${idx===dayIndex?'#bfdbfe':'transparent'}; color:#1e3a8a; border:0;" onclick="location.hash='#mc-${srv.id}-d${idx}'" ${idx === dayIndex ? 'aria-selected="true"' : ''}>
-                  <span style="font-size:10px; font-weight:bold; background:${idx===dayIndex?'rgba(255,255,255,0.8)':'#dbeafe'}; padding:2px 6px 1px; border-radius:4px; color:#1e40af;">${d.dayTitle}</span>
-                  <span style="font-size:13px; font-weight:bold; margin-top:2px; white-space:nowrap;">${d.dateStr}</span>
+                  <span style="font-size:11.5px; font-weight:bold; background:${idx===dayIndex?'rgba(255,255,255,0.8)':'#dbeafe'}; padding:1px 6px; border-radius:4px; color:#1e40af;">${d.dayTitle}</span>
+                  <span style="font-size:14.5px; font-weight:bold; margin-top:2px; white-space:nowrap;">${d.dateStr}</span>
                 </button>
                 ${isAdmin ? `
                   <div style="display:flex; flex-direction:column; background:${idx===dayIndex?'#bfdbfe':'#fff'};">
@@ -1847,13 +1844,13 @@ function renderMinecraft(subId, dayIndex = 0) {
         </div>
 
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">
-          <span style="font-size:13px; font-weight:bold; color:var(--page-muted);">풀영상:</span>
+          <span style="font-size:14.5px; font-weight:bold; color:var(--page-muted);">풀영상:</span>
           ${videos.map((v, vIdx) => `
-            <div style="display:inline-flex; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:4px 8px 2px; gap:6px; font-size:12.5px; font-weight:bold;">
+            <div style="display:inline-flex; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:3px 8px; gap:6px; font-size:14px; font-weight:bold;">
               <a href="${v.url || '#'}" target="_blank" style="color:var(--accent); text-decoration:none;">${v.name}</a>
               ${isAdmin ? `
-                <button class="btn-btn" style="padding:1px 3px; font-size:10px;" onclick="openSubAdminModal('${srv.id}', 'mc-video-edit', ${dayIndex}, ${vIdx})">수정</button>
-                <button class="btn-btn" style="padding:1px 3px; font-size:10px; color:red;" onclick="deleteSubItem('mc-video', '${srv.id}', ${dayIndex}, ${vIdx})">✕</button>
+                <button class="btn-btn" style="padding:1px 3px; font-size:11px;" onclick="openSubAdminModal('${srv.id}', 'mc-video-edit', ${dayIndex}, ${vIdx})">수정</button>
+                <button class="btn-btn" style="padding:1px 3px; font-size:11px; color:red;" onclick="deleteSubItem('mc-video', '${srv.id}', ${dayIndex}, ${vIdx})">✕</button>
               ` : ''}
             </div>
           `).join('')}
@@ -1893,13 +1890,13 @@ function renderMinecraft(subId, dayIndex = 0) {
                       </div>
                       <div style="display:flex; align-items:center; gap:4px;">
                         ${isAdmin ? `
-                          <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="moveTimelineItem('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx}, -1)" ${tIdx === 0 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▲</button>
-                          <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="moveTimelineItem('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx}, 1)" ${tIdx === sec.timelines.length - 1 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▼</button>
-                          <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="adjustSpacing('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx}, 1)">＋</button>
-                          <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="adjustSpacing('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx}, -1)">－</button>
-                          <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="openSubAdminModal('${srv.id}', 'mc-timeline-edit', ${dayIndex}, ${sIdx}, ${tIdx})">수정</button>
-                          <button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="copyTimelineItem('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx})">복사</button>
-                          <button class="btn-btn" style="padding:1px 5px; font-size:11px; color:red;" onclick="deleteSubItem('mc-timeline', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx})">삭제</button>
+                          <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="moveTimelineItem('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx}, -1)" ${tIdx === 0 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▲</button>
+                          <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="moveTimelineItem('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx}, 1)" ${tIdx === sec.timelines.length - 1 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▼</button>
+                          <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="adjustSpacing('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx}, 1)">＋</button>
+                          <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="adjustSpacing('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx}, -1)">－</button>
+                          <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="openSubAdminModal('${srv.id}', 'mc-timeline-edit', ${dayIndex}, ${sIdx}, ${tIdx})">수정</button>
+                          <button class="btn-btn" style="padding:1px 5px; font-size:12px;" onclick="copyTimelineItem('mc', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx})">복사</button>
+                          <button class="btn-btn" style="padding:1px 5px; font-size:12px; color:red;" onclick="deleteSubItem('mc-timeline', '${srv.id}', ${dayIndex}, ${sIdx}, ${tIdx})">삭제</button>
                         ` : ''}
                       </div>
                     </div>
@@ -1915,11 +1912,11 @@ function renderMinecraft(subId, dayIndex = 0) {
                   <span>${hasTitle ? sec.title : ''}</span>
                   ${isAdmin ? `
                     <div style="display:flex; gap:6px; align-items:center; margin-left:auto;">
-                      <button class="btn-btn" style="font-size:11px; padding:2px 5px;" onclick="moveMcSection('${srv.id}', ${dayIndex}, ${sIdx}, -1)" ${sIdx === 0 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▲</button>
-                      <button class="btn-btn" style="font-size:11px; padding:2px 5px;" onclick="moveMcSection('${srv.id}', ${dayIndex}, ${sIdx}, 1)" ${sIdx === curDay.sections.length - 1 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▼</button>
-                      <button class="btn-btn" style="font-size:11px; padding:3px 8px; background:var(--sky-bg); color:var(--sky-ink); border-color:var(--sky); font-weight:bold;" onclick="openSubAdminModal('${srv.id}', 'mc-timeline-add', ${dayIndex}, ${sIdx})">+ 추가</button>
-                      <button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="openSubAdminModal('${srv.id}', 'mc-section-edit', ${dayIndex}, ${sIdx})">제목 수정</button>
-                      <button class="btn-btn" style="font-size:11px; padding:2px 6px; color:red;" onclick="deleteSubItem('mc-section', '${srv.id}', ${dayIndex}, ${sIdx})">삭제</button>
+                      <button class="btn-btn" style="font-size:12px; padding:2px 5px;" onclick="moveMcSection('${srv.id}', ${dayIndex}, ${sIdx}, -1)" ${sIdx === 0 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▲</button>
+                      <button class="btn-btn" style="font-size:12px; padding:2px 5px;" onclick="moveMcSection('${srv.id}', ${dayIndex}, ${sIdx}, 1)" ${sIdx === curDay.sections.length - 1 ? 'disabled style="opacity:0.4; cursor:default;"' : ''}>▼</button>
+                      <button class="btn-btn" style="font-size:12px; padding:3px 8px; background:var(--sky-bg); color:var(--sky-ink); border-color:var(--sky); font-weight:bold;" onclick="openSubAdminModal('${srv.id}', 'mc-timeline-add', ${dayIndex}, ${sIdx})">+ 추가</button>
+                      <button class="btn-btn" style="font-size:12px; padding:2px 6px;" onclick="openSubAdminModal('${srv.id}', 'mc-section-edit', ${dayIndex}, ${sIdx})">제목 수정</button>
+                      <button class="btn-btn" style="font-size:12px; padding:2px 6px; color:red;" onclick="deleteSubItem('mc-section', '${srv.id}', ${dayIndex}, ${sIdx})">삭제</button>
                     </div>
                   ` : ''}
                 </div>
@@ -1939,8 +1936,8 @@ function renderMinecraft(subId, dayIndex = 0) {
         <div class="toolbar" style="align-items:center;">
           <h2>마크서버</h2>
           <div class="seg" style="display:inline-flex; border:1px solid var(--sky); border-radius:999px; overflow:hidden; background:#ffffff;">
-            <button type="button" onclick="setMcSort('old')" style="font:inherit; font-size:12px; padding:4px 12px 2px; border:0; background:${S.mcSort==='old'?'var(--sky)':'transparent'}; color:${S.mcSort==='old'?'#ffffff':'var(--sky-ink)'}; font-weight:bold; cursor:pointer;">오래된순</button>
-            <button type="button" onclick="setMcSort('latest')" style="font:inherit; font-size:12px; padding:4px 12px 2px; border:0; background:${S.mcSort==='latest'?'var(--sky)':'transparent'}; color:${S.mcSort==='latest'?'#ffffff':'var(--sky-ink)'}; font-weight:bold; cursor:pointer;">최신순</button>
+            <button type="button" onclick="setMcSort('old')" style="font:inherit; font-size:13.5px; padding:3px 12px; border:0; background:${S.mcSort==='old'?'var(--sky)':'transparent'}; color:${S.mcSort==='old'?'#ffffff':'var(--sky-ink)'}; font-weight:bold; cursor:pointer;">오래된순</button>
+            <button type="button" onclick="setMcSort('latest')" style="font:inherit; font-size:13.5px; padding:3px 12px; border:0; background:${S.mcSort==='latest'?'var(--sky)':'transparent'}; color:${S.mcSort==='latest'?'#ffffff':'var(--sky-ink)'}; font-weight:bold; cursor:pointer;">최신순</button>
           </div>
         </div>
       </div>
