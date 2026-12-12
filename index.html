@@ -52,6 +52,25 @@
 </script>
 
 <style>
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansLight.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+}
+
 :root {
   --page: #f8fafc;
   --page-fg: #1e293b;
@@ -63,11 +82,11 @@
   --accent-ink: #ffffff;
   --neutral-bg: #f1f5f9;
   
-  --win: #2563eb;
-  --win-bg: #eff6ff;
-  --loss: #dc2626;
-  --loss-bg: #fef2f2;
-  --draw: #64748b;
+  --win: #1d4ed8;
+  --win-bg: #dbeafe;
+  --loss: #be123c;
+  --loss-bg: #ffe4e6;
+  --draw: #475569;
   --draw-bg: #f1f5f9;
 
   --pink-bg: #fbcfe8;
@@ -85,26 +104,26 @@
 
   --box-pastel-violet: #f3e8ff;
   
-  --font-body: "Noto Sans KR", system-ui, sans-serif;
-  --font-title: "Gowun Dodum", sans-serif;
+  --font-body: 'GmarketSans', "Noto Sans KR", system-ui, sans-serif;
+  --font-title: 'GmarketSans', "Gowun Dodum", sans-serif;
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--font-body); font-size: 14px; line-height: 1.5; padding: 28px 16px 56px; }
+body { margin: 0; background: var(--page); color: var(--page-fg); font-family: var(--font-body); font-size: 13.5px; line-height: 1.5; padding: 28px 16px 56px; font-weight: 500; }
 
 .wrap { max-width: 1090px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
 a { color: inherit; text-decoration: none; }
 
 header.top { display: flex; justify-content: space-between; align-items: flex-end; }
-h1 { margin: 0; font-family: var(--font-body); font-weight: 900; font-size: 44px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: #12161c; }
+h1 { margin: 0; font-family: var(--font-body); font-weight: 700; font-size: 42px; line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; color: #12161c; }
 
 .nav-bar-container { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); flex-wrap: nowrap; gap: 10px; overflow: hidden; }
 nav.bar { display: flex; align-items: flex-end; gap: 6px; padding-left: 10px; border-bottom: 0; width: 100%; overflow-x: auto; overflow-y: hidden; -ms-overflow-style: none; scrollbar-width: none; }
 nav.bar::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 nav.bar a {
-  position: relative; display: inline-flex; align-items: center; padding: 8px 22px;
-  border-radius: 8px 8px 0 0; font-weight: 700; font-size: 15px;
+  position: relative; display: inline-flex; align-items: center; padding: 9px 22px 7px;
+  border-radius: 8px 8px 0 0; font-weight: 700; font-size: 14.5px;
   background: var(--note); color: var(--note-ink); border: 1.5px solid var(--note-edge); border-bottom: 0;
   box-shadow: 0 -2px 5px rgba(0,0,0,0.05); transform-origin: 50% 100%; transform: rotate(var(--tilt, 0deg)) translateY(2px);
   white-space: nowrap;
@@ -128,50 +147,77 @@ nav.bar a[aria-current="page"] {
 .block { display: flex; flex-direction: column; gap: 20px; }
 
 .game-tabs { display: flex; gap: 8px; margin-bottom: 2px; flex-wrap: wrap; }
-.game-tab-btn { font: inherit; font-size: 14px; font-weight: bold; padding: 6px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; }
+.game-tab-btn { font: inherit; font-size: 14px; font-weight: bold; padding: 7px 18px 5px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); cursor: pointer; }
 .game-tab-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 .subnav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.subnav a { padding: 4px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--page-fg); font-size: 13px; cursor: pointer; }
+.subnav a { padding: 5px 14px 3px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--page-fg); font-size: 13px; cursor: pointer; }
 .subnav a[aria-current="page"] { background: var(--neutral-bg); border-color: var(--accent); color: var(--page-fg); font-weight: 700; }
-.subnav .n { font-weight: 600; opacity: 0.7; margin-left: 4px; }
+.subnav .n { font-weight: 700; opacity: 0.7; margin-left: 4px; }
 
 h2 { margin: 0; font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 
 .stats { display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; }
 .stat .k { font-size: 12px; color: var(--page-muted); display: block; }
-.stat .v { font-weight: 800; font-size: 22px; }
+.stat .v { font-weight: 700; font-size: 22px; }
 
 .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-.month { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); margin-bottom: 16px; }
-.month summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: #eef3fc; color: #1a365d; font-weight: bold; flex-wrap: wrap; }
+.month { border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: var(--surface); margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+.month summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 14px; padding: 12px 18px 10px; background: #eef3fc; color: #1a365d; font-weight: bold; flex-wrap: wrap; border-bottom: 1px solid #cbd5e1; }
 .month summary::-webkit-details-marker { display: none; }
-.month .m-title { font-weight: 700; font-size: 16px; color: #2b6cb0; }
-.month .m-meta { font-size: 13px; opacity: 0.8; font-weight: normal; }
-.month .seg { margin-left: 10px; display: inline-flex; border: 1px solid #cbd5e0; border-radius: 999px; overflow: hidden; }
-.month .seg button { font: inherit; font-size: 11px; padding: 2px 10px; border: 0; background: transparent; cursor: pointer; }
+.month .m-title { font-weight: 700; font-size: 16px; color: #1e40af; }
+.month .m-meta { font-size: 13px; opacity: 0.85; font-weight: 500; }
+.month .seg { margin-left: 10px; display: inline-flex; border: 1px solid #cbd5e0; border-radius: 999px; overflow: hidden; background: #fff; }
+.month .seg button { font: inherit; font-size: 11px; padding: 3px 10px 2px; border: 0; background: transparent; cursor: pointer; }
 .month .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; font-weight: bold; }
 .month .rate-box { margin-left: auto; display: flex; align-items: center; gap: 10px; }
 .month .bar { width: 100px; height: 8px; border-radius: 4px; background: var(--loss-bg); overflow: hidden; }
 .month .bar b { display: block; height: 100%; background: var(--win); }
 
+/* 스탯 테이블 스타일 (중앙 정렬 + 격자 테두리 + 결과 칸 전체 파스텔 색상) */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-table { border-collapse: collapse; width: 100%; min-width: 700px; }
-th, td { padding: 10px 14px; text-align: left; }
-th { font-size: 12px; color: var(--page-muted); font-weight: 500; border-bottom: 1px solid var(--line); }
+table.record-table { border-collapse: collapse; width: 100%; min-width: 720px; }
+table.record-table th,
+table.record-table td {
+  padding: 10px 10px 8px;
+  text-align: center;
+  vertical-align: middle;
+  border-right: 1px solid #e2e8f0;
+}
+table.record-table th:last-child,
+table.record-table td:last-child {
+  border-right: none;
+}
+table.record-table th {
+  font-size: 12px;
+  color: #475569;
+  font-weight: 700;
+  background: #f8fafc;
+  border-bottom: 1.5px solid #cbd5e1;
+  white-space: nowrap;
+}
 
-.record-row { border-bottom: 1px dashed #e2e8f0; }
-.record-row-last-of-date { border-bottom: 2px solid #cbd5e0; }
-tbody tr.detail-dropdown-row td { background: #f8fafc; border-bottom: 2px solid #cbd5e0; padding: 16px; }
+.record-row td { border-bottom: 1px solid #e2e8f0; }
+.record-row-last-of-date td { border-bottom: 2px solid #94a3b8; }
 
-tbody tr:hover:not(.detail-dropdown-row) { background: rgba(0,0,0,0.02); }
+tbody tr.detail-dropdown-row td {
+  background: #f8fafc;
+  border-bottom: 2px solid #94a3b8;
+  padding: 16px 20px;
+  text-align: left;
+}
+
+tbody tr:hover:not(.detail-dropdown-row) td:not(.res-cell-w):not(.res-cell-l):not(.res-cell-d):not(.res-cell-none) {
+  background: #f8fafc;
+}
 td.mono { font-weight: 500; }
-.pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
-.pill.w { background: var(--win-bg); color: var(--win); }
-.pill.l { background: var(--loss-bg); color: var(--loss); }
-.pill.d { background: var(--draw-bg); color: var(--draw); }
-.pill.none { background: var(--neutral-bg); color: var(--page-muted); }
+
+/* 승/패 결과 칸 전체 색상 */
+td.res-cell-w { background-color: #dbeafe !important; color: #1e40af; font-weight: 700; }
+td.res-cell-l { background-color: #ffe4e6 !important; color: #be123c; font-weight: 700; }
+td.res-cell-d { background-color: #f1f5f9 !important; color: #475569; font-weight: 700; }
+td.res-cell-none { background-color: #f8fafc !important; color: #94a3b8; font-weight: 500; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 15px; }
 .card {
@@ -185,13 +231,13 @@ td.mono { font-weight: 500; }
 
 .card-corner-tag {
   position: absolute; top: 0; right: 0;
-  font-size: 12px; font-weight: bold; padding: 5px 14px;
+  font-size: 12px; font-weight: bold; padding: 6px 14px 4px;
   border-bottom-left-radius: 10px; border: 1.5px solid var(--tag-border, var(--line));
   background: var(--tag-bg, #f5f5f5); color: var(--tag-ink, #333); border-top: 0; border-right: 0;
 }
 
 .card-content-area { margin-top: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
-.card-title { font-size: 20px; font-weight: 800; color: #12161c; margin-bottom: 4px; }
+.card-title { font-size: 19px; font-weight: 700; color: #12161c; margin-bottom: 4px; }
 .card-sub { font-size: 13px; color: var(--page-muted); }
 .card-footer-link { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding-top: 12px; font-size: 13px; font-weight: bold; }
 .card-admin-btns { position: absolute; bottom: 16px; right: 16px; display: flex; gap: 4px; z-index: 2; }
@@ -225,6 +271,7 @@ td.mono { font-weight: 500; }
 .day-tab-btn[aria-selected="true"] { background: #bfdbfe; border-color: #2563eb; color: #1e3a8a; }
 
 .scrim-detail-box { border: 1px solid #dcdcdc; border-radius: 8px; background: #fff; margin-bottom: 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.02); }
+.lol-match-table { border-collapse: collapse; width: 100%; }
 
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
 .light-modal { background: var(--panel); color: var(--page-fg); border-radius: 12px; width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; padding: 24px; border: 2px solid #12161c; box-shadow: 0 10px 25px rgba(0,0,0,0.15); }
@@ -266,8 +313,8 @@ footer.bottom-footer {
 
 #admin-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #18181b; color: #fff; padding: 10px 24px; display: none; justify-content: space-between; align-items: center; z-index: 999; font-weight: bold; flex-wrap: wrap; gap: 8px; }
 #admin-bar button { background: #ef4444; color: #fff; border: 0; padding: 6px 14px; border-radius: 6px; cursor: pointer; }
-.btn-btn { font: inherit; font-size: 12px; padding: 3px 8px; border-radius: 6px; cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); }
-.btn-accent { background: var(--accent); color: #fff; border: 0; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+.btn-btn { font: inherit; font-size: 11.5px; padding: 4px 8px 2px; border-radius: 6px; cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); }
+.btn-accent { background: var(--accent); color: #fff; border: 0; padding: 9px 16px 7px; border-radius: 6px; cursor: pointer; font-weight: bold; }
 
 #save-toast {
   position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
@@ -1443,30 +1490,31 @@ function renderRecords() {
         const parts = r.score.split(':').map(p => parseInt(p.trim(), 10));
         if (!isNaN(parts[0]) && !isNaN(parts[1])) {
           if (parts[0] > parts[1]) {
-            formattedScore = `<span style="font-weight:normal; color:#1d4ed8;">${parts[0]}</span>:<span style="font-weight:normal; color:#b3282d;">${parts[1]}</span>`;
+            formattedScore = `<span style="font-weight:700; color:#1d4ed8;">${parts[0]}</span>:<span style="font-weight:500; color:#be123c;">${parts[1]}</span>`;
           } else if (parts[0] < parts[1]) {
-            formattedScore = `<span style="font-weight:normal; color:#b3282d;">${parts[0]}</span>:<span style="font-weight:normal; color:#1d4ed8;">${parts[1]}</span>`;
+            formattedScore = `<span style="font-weight:500; color:#be123c;">${parts[0]}</span>:<span style="font-weight:700; color:#1d4ed8;">${parts[1]}</span>`;
           } else {
-            formattedScore = `<span style="font-weight:normal;">${r.score}</span>`;
+            formattedScore = `<span>${r.score}</span>`;
           }
         } else {
-          formattedScore = `<span style="font-weight:normal;">${r.score}</span>`;
+          formattedScore = `<span>${r.score}</span>`;
         }
       } else if (r.score && r.score.trim() !== '') {
-        formattedScore = `<span style="font-weight:normal;">${r.score}</span>`;
+        formattedScore = `<span>${r.score}</span>`;
       }
 
-      let resPill = `<span class="pill none">진행중</span>`;
-      if (r.result === 'W') resPill = `<span class="pill w">승</span>`;
-      else if (r.result === 'L') resPill = `<span class="pill l">패</span>`;
-      else if (r.result === 'D') resPill = `<span class="pill d">중단</span>`;
+      let resCellClass = 'res-cell-none';
+      let resText = '진행중';
+      if (r.result === 'W') { resCellClass = 'res-cell-w'; resText = '승'; }
+      else if (r.result === 'L') { resCellClass = 'res-cell-l'; resText = '패'; }
+      else if (r.result === 'D') { resCellClass = 'res-cell-d'; resText = '중단'; }
 
       if (S.game === "발로란트") {
         mainRowContent = `
           <tr class="${rowClass}">
             <td class="mono" style="cursor:pointer;" onclick="toggleRowDetail(${realIdx})"><span style="color:var(--accent);">${arrowIcon}</span> ${vDate}</td>
             <td>${vMode}</td><td>${vBal}</td><td>${vMap}</td><td>${vAgent}</td>
-            <td>${vAcs}</td><td>${vKda}</td><td>${formattedScore}</td><td>${resPill}</td>
+            <td>${vAcs}</td><td>${vKda}</td><td>${formattedScore}</td><td class="${resCellClass}">${resText}</td>
             ${isAdmin ? `<td><button class="btn-btn" onclick="openAdminModal('record', ${realIdx})">수정</button><button class="btn-btn" onclick="openAdminModal('record', -1, ${realIdx})">복사</button><button class="btn-btn" style="color:red;" onclick="deleteItem('record', ${realIdx})">삭제</button></td>` : ''}
           </tr>`;
       } else if (S.game === "롤") {
@@ -1474,14 +1522,14 @@ function renderRecords() {
           <tr class="${rowClass}">
             <td class="mono" style="cursor:pointer;" onclick="toggleRowDetail(${realIdx})"><span style="color:var(--accent);">${arrowIcon}</span> ${vDate}</td>
             <td>${vMode}</td><td>${vBal}</td><td><span style="font-weight:bold; color:var(--violet-ink);">${vPos}</span></td>
-            <td>${vChamp}</td><td>${vKda}</td><td>${resPill}</td>
+            <td>${vChamp}</td><td>${vKda}</td><td class="${resCellClass}">${resText}</td>
             ${isAdmin ? `<td><button class="btn-btn" onclick="openAdminModal('record', ${realIdx})">수정</button><button class="btn-btn" onclick="openAdminModal('record', -1, ${realIdx})">복사</button><button class="btn-btn" style="color:red;" onclick="deleteItem('record', ${realIdx})">삭제</button></td>` : ''}
           </tr>`;
       } else {
         mainRowContent = `
           <tr class="${rowClass}">
             <td class="mono" style="cursor:pointer;" onclick="toggleRowDetail(${realIdx})"><span style="color:var(--accent);">${arrowIcon}</span> ${vDate}</td>
-            <td>${vMode}</td><td>${vBal}</td><td>${vTargetKill}</td><td>${vPureKill}</td><td>${formattedScore}</td><td>${resPill}</td>
+            <td>${vMode}</td><td>${vBal}</td><td>${vTargetKill}</td><td>${vPureKill}</td><td>${formattedScore}</td><td class="${resCellClass}">${resText}</td>
             ${isAdmin ? `<td><button class="btn-btn" onclick="openAdminModal('record', ${realIdx})">수정</button><button class="btn-btn" onclick="openAdminModal('record', -1, ${realIdx})">복사</button><button class="btn-btn" style="color:red;" onclick="deleteItem('record', ${realIdx})">삭제</button></td>` : ''}
           </tr>`;
       }
@@ -1512,7 +1560,7 @@ function renderRecords() {
           </div>
         </summary>
         <div class="table-wrap">
-          <table>
+          <table class="record-table">
             <thead><tr>${theaders}</tr></thead>
             <tbody>${trs}</tbody>
           </table>
@@ -1533,8 +1581,8 @@ function renderRecords() {
       <div class="toolbar" style="align-items:center;">
         <div class="subnav" style="margin:0;">${yearTabsHtml}</div>
         <div class="seg" style="display:inline-flex; border:1px solid #cbd5e0; border-radius:999px; overflow:hidden; background:var(--surface);">
-          <button type="button" onclick="setGlobalMonthSort('asc')" style="font:inherit; font-size:12px; padding:4px 14px; border:0; background:${S.globalMonthSort==='asc'?'var(--accent)':'transparent'}; color:${S.globalMonthSort==='asc'?'#fff':'var(--page-fg)'}; font-weight:bold; cursor:pointer;">오래된순</button>
-          <button type="button" onclick="setGlobalMonthSort('desc')" style="font:inherit; font-size:12px; padding:4px 14px; border:0; background:${S.globalMonthSort==='desc'?'var(--accent)':'transparent'}; color:${S.globalMonthSort==='desc'?'#fff':'var(--page-fg)'}; font-weight:bold; cursor:pointer;">최신순</button>
+          <button type="button" onclick="setGlobalMonthSort('asc')" style="font:inherit; font-size:12px; padding:5px 14px 3px; border:0; background:${S.globalMonthSort==='asc'?'var(--accent)':'transparent'}; color:${S.globalMonthSort==='asc'?'#fff':'var(--page-fg)'}; font-weight:bold; cursor:pointer;">오래된순</button>
+          <button type="button" onclick="setGlobalMonthSort('desc')" style="font:inherit; font-size:12px; padding:5px 14px 3px; border:0; background:${S.globalMonthSort==='desc'?'var(--accent)':'transparent'}; color:${S.globalMonthSort==='desc'?'#fff':'var(--page-fg)'}; font-weight:bold; cursor:pointer;">최신순</button>
         </div>
       </div>
       <div class="subnav" style="margin-top:-6px;">${subnavHtml}</div>
@@ -1574,8 +1622,8 @@ function renderChongList() {
         <div class="toolbar" style="align-items:center;">
           <h2>총겜동</h2>
           <div class="seg" style="display:inline-flex; border:1.5px solid var(--violet-line); border-radius:999px; overflow:hidden; background:var(--surface);">
-            <button type="button" onclick="setChongSort('old')" style="font:inherit; font-size:12px; padding:3px 12px; border:0; background:${S.chongSort==='old'?'var(--violet)':'transparent'}; color:${S.chongSort==='old'?'#ffffff':'var(--violet-ink)'}; font-weight:bold; cursor:pointer;">오래된순</button>
-            <button type="button" onclick="setChongSort('latest')" style="font:inherit; font-size:12px; padding:3px 12px; border:0; background:${S.chongSort==='latest'?'var(--violet)':'transparent'}; color:${S.chongSort==='latest'?'#ffffff':'var(--violet-ink)'}; font-weight:bold; cursor:pointer;">최신순</button>
+            <button type="button" onclick="setChongSort('old')" style="font:inherit; font-size:12px; padding:4px 12px 2px; border:0; background:${S.chongSort==='old'?'var(--violet)':'transparent'}; color:${S.chongSort==='old'?'#ffffff':'var(--violet-ink)'}; font-weight:bold; cursor:pointer;">오래된순</button>
+            <button type="button" onclick="setChongSort('latest')" style="font:inherit; font-size:12px; padding:4px 12px 2px; border:0; background:${S.chongSort==='latest'?'var(--violet)':'transparent'}; color:${S.chongSort==='latest'?'#ffffff':'var(--violet-ink)'}; font-weight:bold; cursor:pointer;">최신순</button>
           </div>
         </div>
       </div>
@@ -1606,9 +1654,9 @@ function renderChongList() {
                 <div class="card-footer-link" style="color: var(--violet-ink); justify-content: space-between;">
                   <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
                     ${subTabs.map(st => `
-                      <span style="font-size:11.5px; font-weight:bold; background:var(--violet-bg); color:var(--violet-ink); border:1px solid var(--violet-line); padding:3px 10px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;">
+                      <span style="font-size:11.5px; font-weight:bold; background:var(--violet-bg); color:var(--violet-ink); border:1px solid var(--violet-line); padding:4px 10px 2px; border-radius:999px; display:inline-flex; align-items:center; gap:4px;">
                         <span>${st.tabTitle}</span>
-                        ${st.customTitle ? `<span style="color:var(--violet-line); font-weight:900;">${st.customTitle}</span>` : ''}
+                        ${st.customTitle ? `<span style="color:var(--violet-line); font-weight:700;">${st.customTitle}</span>` : ''}
                       </span>
                     `).join('')}
                   </div>
@@ -1639,7 +1687,7 @@ function renderChongDetail(epNo, tabIdx = 0) {
 
   return `
     <div class="block">
-      <a class="back-btn" onclick="location.hash='#chong'">← 총겜동 목록으로</a>
+      <a class="back-btn" style="cursor:pointer;" onclick="location.hash='#chong'">← 총겜동 목록으로</a>
       
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -1657,11 +1705,11 @@ function renderChongDetail(epNo, tabIdx = 0) {
 
       <div class="day-tabs" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         ${epObj.tabs.map((t, idx) => `
-          <button class="day-tab-btn" style="width:auto; border:1.5px solid ${idx===tabIdx?'var(--violet)':'var(--line)'}; background:${idx===tabIdx?'var(--violet-bg)':'transparent'}; color:${idx===tabIdx?'var(--violet-ink)':'inherit'}; display:inline-flex; align-items:center; justify-content:center; padding:8px 18px; border-radius:999px;" onclick="location.hash='#chong-${epObj.ep}-t${idx}'" ${idx === tabIdx ? 'aria-selected="true"' : ''}>
+          <button class="day-tab-btn" style="width:auto; border:1.5px solid ${idx===tabIdx?'var(--violet)':'var(--line)'}; background:${idx===tabIdx?'var(--violet-bg)':'transparent'}; color:${idx===tabIdx?'var(--violet-ink)':'inherit'}; display:inline-flex; align-items:center; justify-content:center; padding:8px 18px 6px; border-radius:999px;" onclick="location.hash='#chong-${epObj.ep}-t${idx}'" ${idx === tabIdx ? 'aria-selected="true"' : ''}>
             ${t.tabTitle}
           </button>
         `).join('')}
-        ${isAdmin ? `<button class="btn-accent" style="background:var(--violet); color:#fff; border-radius:999px; padding:8px 18px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-tab-add')">+ 서브 탭 추가</button>` : ''}
+        ${isAdmin ? `<button class="btn-accent" style="background:var(--violet); color:#fff; border-radius:999px; padding:8px 18px 6px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-tab-add')">+ 서브 탭 추가</button>` : ''}
       </div>
 
       <div style="background:var(--box-pastel-violet); border:1.5px solid var(--violet-line); border-radius:10px; padding:16px 20px; margin-top:2px; color:var(--violet-ink);">
@@ -1729,7 +1777,7 @@ function renderChongDetail(epNo, tabIdx = 0) {
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 30px; flex-wrap: wrap;">
         <div>
           ${prevEp ? `
-            <a href="#chong-${prevEp.ep}" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 1.5px solid var(--violet-line); background: var(--surface); color: var(--violet-ink); border-radius: 10px; font-weight: bold; text-decoration: none;">
+            <a href="#chong-${prevEp.ep}" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px 10px; border: 1.5px solid var(--violet-line); background: var(--surface); color: var(--violet-ink); border-radius: 10px; font-weight: bold; text-decoration: none;">
               <span>←</span>
               <span>Ep. ${prevEp.ep} 보기</span>
             </a>
@@ -1737,7 +1785,7 @@ function renderChongDetail(epNo, tabIdx = 0) {
         </div>
         <div>
           ${nextEp ? `
-            <a href="#chong-${nextEp.ep}" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 1.5px solid var(--violet-line); background: var(--surface); color: var(--violet-ink); border-radius: 10px; font-weight: bold; text-decoration: none;">
+            <a href="#chong-${nextEp.ep}" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px 10px; border: 1.5px solid var(--violet-line); background: var(--surface); color: var(--violet-ink); border-radius: 10px; font-weight: bold; text-decoration: none;">
               <span>Ep. ${nextEp.ep} 보기</span>
               <span>→</span>
             </a>
@@ -1764,7 +1812,7 @@ function renderMinecraft(subId, dayIndex = 0) {
 
     return `
       <div class="block">
-        <a class="back-btn" onclick="location.hash='#mc'">← 마크서버 목록으로</a>
+        <a class="back-btn" style="cursor:pointer;" onclick="location.hash='#mc'">← 마크서버 목록으로</a>
         
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -1783,8 +1831,8 @@ function renderMinecraft(subId, dayIndex = 0) {
             ${srv.days.map((d, idx) => `
               <div style="display:inline-flex; align-items:center; background:#fff; border:1.5px solid #2563eb; border-radius:10px; width:100%; overflow:hidden;">
                 <button class="day-tab-btn" style="background:${idx===dayIndex?'#bfdbfe':'transparent'}; color:#1e3a8a; border:0;" onclick="location.hash='#mc-${srv.id}-d${idx}'" ${idx === dayIndex ? 'aria-selected="true"' : ''}>
-                  <span style="font-size:10px; font-weight:bold; background:${idx===dayIndex?'rgba(255,255,255,0.8)':'#dbeafe'}; padding:1px 6px; border-radius:4px; color:#1e40af;">${d.dayTitle}</span>
-                  <span style="font-size:13px; font-weight:bold; margin-top:1px; white-space:nowrap;">${d.dateStr}</span>
+                  <span style="font-size:10px; font-weight:bold; background:${idx===dayIndex?'rgba(255,255,255,0.8)':'#dbeafe'}; padding:2px 6px 1px; border-radius:4px; color:#1e40af;">${d.dayTitle}</span>
+                  <span style="font-size:13px; font-weight:bold; margin-top:2px; white-space:nowrap;">${d.dateStr}</span>
                 </button>
                 ${isAdmin ? `
                   <div style="display:flex; flex-direction:column; background:${idx===dayIndex?'#bfdbfe':'#fff'};">
@@ -1801,7 +1849,7 @@ function renderMinecraft(subId, dayIndex = 0) {
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px;">
           <span style="font-size:13px; font-weight:bold; color:var(--page-muted);">풀영상:</span>
           ${videos.map((v, vIdx) => `
-            <div style="display:inline-flex; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:3px 8px; gap:6px; font-size:12.5px; font-weight:bold;">
+            <div style="display:inline-flex; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:4px 8px 2px; gap:6px; font-size:12.5px; font-weight:bold;">
               <a href="${v.url || '#'}" target="_blank" style="color:var(--accent); text-decoration:none;">${v.name}</a>
               ${isAdmin ? `
                 <button class="btn-btn" style="padding:1px 3px; font-size:10px;" onclick="openSubAdminModal('${srv.id}', 'mc-video-edit', ${dayIndex}, ${vIdx})">수정</button>
@@ -1891,8 +1939,8 @@ function renderMinecraft(subId, dayIndex = 0) {
         <div class="toolbar" style="align-items:center;">
           <h2>마크서버</h2>
           <div class="seg" style="display:inline-flex; border:1px solid var(--sky); border-radius:999px; overflow:hidden; background:#ffffff;">
-            <button type="button" onclick="setMcSort('old')" style="font:inherit; font-size:12px; padding:3px 12px; border:0; background:${S.mcSort==='old'?'var(--sky)':'transparent'}; color:${S.mcSort==='old'?'#ffffff':'var(--sky-ink)'}; font-weight:bold; cursor:pointer;">오래된순</button>
-            <button type="button" onclick="setMcSort('latest')" style="font:inherit; font-size:12px; padding:3px 12px; border:0; background:${S.mcSort==='latest'?'var(--sky)':'transparent'}; color:${S.mcSort==='latest'?'#ffffff':'var(--sky-ink)'}; font-weight:bold; cursor:pointer;">최신순</button>
+            <button type="button" onclick="setMcSort('old')" style="font:inherit; font-size:12px; padding:4px 12px 2px; border:0; background:${S.mcSort==='old'?'var(--sky)':'transparent'}; color:${S.mcSort==='old'?'#ffffff':'var(--sky-ink)'}; font-weight:bold; cursor:pointer;">오래된순</button>
+            <button type="button" onclick="setMcSort('latest')" style="font:inherit; font-size:12px; padding:4px 12px 2px; border:0; background:${S.mcSort==='latest'?'var(--sky)':'transparent'}; color:${S.mcSort==='latest'?'#ffffff':'var(--sky-ink)'}; font-weight:bold; cursor:pointer;">최신순</button>
           </div>
         </div>
       </div>
