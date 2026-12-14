@@ -188,7 +188,7 @@ table.record-grid-table th {
   font-size: 12px;
   border-bottom: 1.5px solid #94a3b8;
 }
-table.record-grid-table td.mono { font-weight: 600; color: #1e293b; }
+table.record-grid-table td.mono { font-weight: 400; color: #1e293b; }
 
 /* 승/패 칸만 셀 전체 색칠 */
 td.res-cell { font-weight: 800; }
@@ -198,8 +198,8 @@ td.res-cell.res-d { background-color: #f1f5f9; color: #475569; font-weight: 600;
 td.res-cell.res-none { background-color: #ffffff; color: #64748b; font-weight: 500; }
 
 .record-row td { background: #ffffff; }
-.record-row-last-of-date td { border-bottom: 1.5px solid #94a3b8; }
-tbody tr.detail-dropdown-row td { background: #f8fafc; border: 1px solid #cbd5e1; border-bottom: 1.5px solid #94a3b8; padding: 14px 16px; text-align: left; }
+.record-row-last-of-date td { border-bottom: 2px solid #475569 !important; }
+tbody tr.detail-dropdown-row td { background: #f8fafc; border: 1px solid #cbd5e1; border-bottom: 2px solid #475569 !important; padding: 14px 16px; text-align: left; }
 
 tbody tr:hover:not(.detail-dropdown-row) td:not(.res-cell) { background: #f8fafc; }
 
@@ -1424,17 +1424,17 @@ function renderRecords() {
         const parts = r.score.split(':').map(p => parseInt(p.trim(), 10));
         if (!isNaN(parts[0]) && !isNaN(parts[1])) {
           if (parts[0] > parts[1]) {
-            formattedScore = `<span style="font-weight:normal;">${parts[0]}</span>:<span style="font-weight:normal;">${parts[1]}</span>`;
+            formattedScore = `<span style="color:#2563eb; font-weight:700;">${parts[0]}</span>:<span style="color:#dc2626; font-weight:700;">${parts[1]}</span>`;
           } else if (parts[0] < parts[1]) {
-            formattedScore = `<span style="font-weight:normal;">${parts[0]}</span>:<span style="font-weight:normal;">${parts[1]}</span>`;
+            formattedScore = `<span style="color:#dc2626; font-weight:700;">${parts[0]}</span>:<span style="color:#2563eb; font-weight:700;">${parts[1]}</span>`;
           } else {
-            formattedScore = `<span style="font-weight:normal;">${r.score}</span>`;
+            formattedScore = `<span>${r.score}</span>`;
           }
         } else {
-          formattedScore = `<span style="font-weight:normal;">${r.score}</span>`;
+          formattedScore = `<span>${r.score}</span>`;
         }
       } else if (r.score && r.score.trim() !== '') {
-        formattedScore = `<span style="font-weight:normal;">${r.score}</span>`;
+        formattedScore = `<span>${r.score}</span>`;
       }
 
       let resCellClass = "res-cell res-none";
