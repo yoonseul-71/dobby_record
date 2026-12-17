@@ -334,6 +334,16 @@ tbody tr:hover:not(.detail-dropdown-row) td:not(.res-cell) { background: #f8fafc
 .ticket-badge.mc-indigo { background: var(--mc-indigo-badge); }
 .ticket-badge.mc-muted { background: var(--mc-muted-badge); }
 
+/* 마크서버 티켓 상단 서버명 텍스트 (네모박스 없이 티켓색 글씨만) */
+.mc-server-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+.ticket-card.mc-theme-indigo .mc-server-label { color: var(--mc-indigo); }
+.ticket-card.mc-theme-muted .mc-server-label { color: var(--mc-muted); }
+
 .ticket-title {
   font-size: 17px;
   font-weight: 700;
@@ -2520,7 +2530,6 @@ function renderMinecraft(subId, dayIndex = 0) {
         ${sortedServers.map((m, idx) => {
           const originalIdx = MC_SERVERS.indexOf(m);
           const mcTheme = m.ticketTheme === "muted" ? "muted" : "indigo";
-          const badgeClass = mcTheme === "muted" ? "mc-muted" : "mc-indigo";
           const ticketNo = idx + 1;
 
           return `
@@ -2532,7 +2541,7 @@ function renderMinecraft(subId, dayIndex = 0) {
               ${isAdmin ? `<div class="ticket-admin-btns"><button class="btn-btn" onclick="openAdminModal('mc', ${originalIdx})">수정</button><button class="btn-btn" style="color:red;" onclick="deleteItem('mc', ${originalIdx})">삭제</button></div>` : ''}
               <a href="#mc-${m.id}-d0" class="ticket-body">
                 <div>
-                  ${m.serverName ? `<div class="ticket-badges"><span class="ticket-badge ${badgeClass}">${m.serverName}</span></div>` : ''}
+                  ${m.serverName ? `<div class="mc-server-label">${m.serverName}</div>` : ''}
                   <div class="ticket-title">${m.guildName || ''}</div>
                   <div class="ticket-date">${m.dateRange || ''}</div>
                 </div>
