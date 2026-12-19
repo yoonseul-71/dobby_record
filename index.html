@@ -173,6 +173,21 @@ h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; backgro
 h2.chong-heading::before,
 h2.mc-heading::before { display: none; content: none; }
 
+.chong-heading-row { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.chong-filter-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font: inherit; font-size: 11px; font-weight: 700; padding: 2px 9px;
+  border-radius: 4px; color: #ffffff; border: 1.5px solid transparent;
+  line-height: 1.3; cursor: pointer; opacity: 0.78;
+  transition: transform 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+}
+.chong-filter-btn:hover { opacity: 1; transform: translateY(-1px); }
+.chong-filter-btn.penalty { background: var(--chong-penalty); }
+.chong-filter-btn.dinner { background: var(--chong-dinner); }
+.chong-filter-btn[aria-pressed="true"] {
+  opacity: 1; border-color: #12161c; box-shadow: 0 0 0 2px rgba(18, 22, 28, 0.16);
+}
+
 .stats { display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap; }
 .stat .k { font-size: 12px; color: var(--page-muted); display: block; }
 .stat .v { font-weight: 800; font-size: 22px; }
@@ -739,7 +754,7 @@ function backupJsonData() {
 }
 
 let isAdmin = false;
-let S = { game: "발로란트", year: "전체", mode: "전체", chongSort: "old", mcSort: "old", globalMonthSort: "desc", monthOrder: {}, openRows: {} };
+let S = { game: "발로란트", year: "전체", mode: "전체", chongSort: "old", chongFilter: "all", mcSort: "old", globalMonthSort: "desc", monthOrder: {}, openRows: {} };
 let initializedMonths = false;
 
 window.addEventListener("keydown", e => {
@@ -791,6 +806,10 @@ function setGame(g) { S.game = g; S.mode = "전체"; render(); }
 function setYear(y) { S.year = y; render(); }
 function setMode(m) { S.mode = m; render(); }
 function setChongSort(s) { S.chongSort = s; render(); }
+function toggleChongFilter(filterKey) {
+  S.chongFilter = (S.chongFilter === filterKey) ? "all" : filterKey;
+  render();
+}
 function setMcSort(s) { S.mcSort = s; render(); }
 function setGlobalMonthSort(s) { S.globalMonthSort = s; render(); }
 function setMonthOrd(k, ord) {
@@ -1450,11 +1469,24 @@ function renderRecords() {
 function handleMonthToggle(k, isOpen) { if (S.monthOrder[k]) S.monthOrder[k].open = isOpen; }
 
 function renderChongList() {
-  const sorted = [...CHONG_EPS].sort((a, b) => S.chongSort === "latest" ? (parseInt(b.ep) - parseInt(a.ep)) : (parseInt(a.ep) - parseInt(b.ep)));
+  const sorted = [...CHONG_EPS]
+    .filter(e => {
+      if (!S.chongFilter || S.chongFilter === "all") return true;
+      const subTabs = (e.tabs || []).filter(t => t.tabTitle !== "본편");
+      if (S.chongFilter === "penalty") return subTabs.some(st => (st.tabTitle || "").includes("벌칙"));
+      if (S.chongFilter === "dinner") return subTabs.some(st => (st.tabTitle || "").includes("회식"));
+      return true;
+    })
+    .sort((a, b) => S.chongSort === "latest" ? (parseInt(b.ep) - parseInt(a.ep)) : (parseInt(a.ep) - parseInt(b.ep)));
+
   return `
     <div class="block">
       <div class="toolbar" style="align-items:center; padding-bottom:4px;">
-        <h2 class="chong-heading" style="color:var(--chong-main);">총겜동</h2>
+        <div class="chong-heading-row">
+          <h2 class="chong-heading" style="color:var(--chong-main);">총겜동</h2>
+          <button type="button" class="chong-filter-btn penalty" aria-pressed="${S.chongFilter === 'penalty'}" onclick="toggleChongFilter('penalty')">벌칙</button>
+          <button type="button" class="chong-filter-btn dinner" aria-pressed="${S.chongFilter === 'dinner'}" onclick="toggleChongFilter('dinner')">회식</button>
+        </div>
         <div class="seg" style="display:inline-flex; border:1px solid #d6d3d1; border-radius:999px; overflow:hidden; background:#ffffff;">
           <button type="button" onclick="setChongSort('old')" style="font:inherit; font-size:12px; padding:5px 14px; border:0; background:${S.chongSort==='old'?'var(--chong-main)':'transparent'}; color:${S.chongSort==='old'?'#ffffff':'#44403c'}; font-weight:700; cursor:pointer; border-radius:999px;">오래된순</button>
           <button type="button" onclick="setChongSort('latest')" style="font:inherit; font-size:12px; padding:5px 14px; border:0; background:${S.chongSort==='latest'?'var(--chong-main)':'transparent'}; color:${S.chongSort==='latest'?'#ffffff':'#44403c'}; font-weight:700; cursor:pointer; border-radius:999px;">최신순</button>
@@ -1638,6 +1670,7 @@ function renderMinecraft(subId, dayIndex = 0) {
             const hasTitle = sec.title && sec.title.trim() !== "";
             const isNoticeSection = hasTitle && sec.title.includes("공지");
             const isBossSection = hasTitle && sec.title.includes("보스");
+            const noticeStyle = isNoticeSection ? `style="background-color:${toneSoft}; border-bottom-color:${toneMain}; color:${toneBadge};"` : "";
             const timelinesHtml = `<ul class="timeline-clean">${(sec.timelines || []).map((item, tIdx) => {
               const spacingStyles = Array(item.spacing || 0).fill('<div style="height:12px;"></div>').join('');
               const hlClass = getHighlightClass(item.highlight);
@@ -1652,7 +1685,7 @@ function renderMinecraft(subId, dayIndex = 0) {
                   ${spacingStyles}
                 </li>`;
             }).join('')}</ul>`;
-            return `<div class="ep-box"><div class="ep-box-title ${hasTitle ? 'ep-box-title-line' : ''} ${isNoticeSection ? 'notice-header' : ''}"><span>${hasTitle ? sec.title : ''}</span>${isAdmin ? `<div style="display:flex; gap:6px; align-items:center; margin-left:auto;"><button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="moveMcSection('${srv.id}', ${dayIndex}, ${sIdx}, -1)" ${sIdx===0?'disabled':''}>▲</button><button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="moveMcSection('${srv.id}', ${dayIndex}, ${sIdx}, 1)" ${sIdx===curDay.sections.length-1?'disabled':''}>▼</button><button class="btn-btn" style="font-size:11px; padding:3px 8px; background:${toneSoft}; color:${toneBadge}; border-color:${toneMain}; font-weight:bold;" onclick="openSubAdminModal('${srv.id}', 'mc-timeline-add', ${dayIndex}, ${sIdx})">+ 추가</button><button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="openSubAdminModal('${srv.id}', 'mc-section-edit', ${dayIndex}, ${sIdx})">제목 수정</button><button class="btn-btn" style="font-size:11px; padding:2px 6px; color:red;" onclick="deleteSubItem('mc-section', '${srv.id}', ${dayIndex}, ${sIdx})">삭제</button></div>` : ''}</div>${timelinesHtml}</div>`;
+            return `<div class="ep-box"><div class="ep-box-title ${hasTitle ? 'ep-box-title-line' : ''} ${isNoticeSection ? 'notice-header' : ''}" ${noticeStyle}><span>${hasTitle ? sec.title : ''}</span>${isAdmin ? `<div style="display:flex; gap:6px; align-items:center; margin-left:auto;"><button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="moveMcSection('${srv.id}', ${dayIndex}, ${sIdx}, -1)" ${sIdx===0?'disabled':''}>▲</button><button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="moveMcSection('${srv.id}', ${dayIndex}, ${sIdx}, 1)" ${sIdx===curDay.sections.length-1?'disabled':''}>▼</button><button class="btn-btn" style="font-size:11px; padding:3px 8px; background:${toneSoft}; color:${toneBadge}; border-color:${toneMain}; font-weight:bold;" onclick="openSubAdminModal('${srv.id}', 'mc-timeline-add', ${dayIndex}, ${sIdx})">+ 추가</button><button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="openSubAdminModal('${srv.id}', 'mc-section-edit', ${dayIndex}, ${sIdx})">제목 수정</button><button class="btn-btn" style="font-size:11px; padding:2px 6px; color:red;" onclick="deleteSubItem('mc-section', '${srv.id}', ${dayIndex}, ${sIdx})">삭제</button></div>` : ''}</div>${timelinesHtml}</div>`;
           }).join('')}
         </div>
       </div>`;
