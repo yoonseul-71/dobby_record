@@ -680,6 +680,28 @@ function getBossBadgeHtml(isBossSection, item) {
   return `<span style="margin-left:6px; color:#1e293b; display:inline-flex; align-items:center; gap:3px; vertical-align:middle;">${icons}</span>`;
 }
 
+function ensureChongTabStructure(epObj, tabIdx = 0) {
+  if (!epObj) return null;
+  if (!Array.isArray(epObj.tabs) || epObj.tabs.length === 0) {
+    epObj.tabs = [{
+      tabTitle: "본편",
+      customTitle: "",
+      subDate: "",
+      desc: epObj.desc || "",
+      sections: Array.isArray(epObj.sections) && epObj.sections.length > 0
+        ? epObj.sections
+        : [{ title: "", timelines: Array.isArray(epObj.timeline) ? epObj.timeline : [] }]
+    }];
+  }
+  const safeTabIdx = Math.max(0, Math.min(parseInt(tabIdx, 10) || 0, epObj.tabs.length - 1));
+  const tabObj = epObj.tabs[safeTabIdx];
+  if (!Array.isArray(tabObj.sections)) tabObj.sections = [];
+  tabObj.sections.forEach(sec => {
+    if (!Array.isArray(sec.timelines)) sec.timelines = [];
+  });
+  return { tabObj, safeTabIdx };
+}
+
 let MC_SERVERS = JSON.parse(localStorage.getItem("local_MC_SERVERS")) || JSON.parse(JSON.stringify(DEFAULT_MC));
 let CHONG_EPS = JSON.parse(localStorage.getItem("local_CHONG_EPS")) || JSON.parse(JSON.stringify(DEFAULT_CHONG));
 let setsData = JSON.parse(localStorage.getItem("local_setsData")) || JSON.parse(JSON.stringify(DEFAULT_SETS));
@@ -707,28 +729,15 @@ MC_SERVERS.forEach(srv => {
 
 CHONG_EPS.forEach(ep => {
   if (ep.ticketTheme === undefined) ep.ticketTheme = "auto";
-  if (!ep.tabs || ep.tabs.length === 0) {
-    ep.tabs = [{
-      tabTitle: "본편",
-      customTitle: "",
-      subDate: "",
-      desc: ep.desc || "",
-      sections: ep.sections || [{ title: "", timelines: [{ text: "방송 시작", url: "", spacing: 0, highlight: "" }] }]
-    }];
-  } else {
-    ep.tabs.forEach(t => {
-      if (t.subDate === undefined) t.subDate = "";
-      if (t.sections) {
-        t.sections.forEach(sec => {
-          if (sec.timelines) {
-            sec.timelines.forEach(time => {
-              if (time.highlight === undefined) time.highlight = "";
-            });
-          }
-        });
-      }
+  ensureChongTabStructure(ep, 0);
+  ep.tabs.forEach(t => {
+    if (t.subDate === undefined) t.subDate = "";
+    t.sections.forEach(sec => {
+      sec.timelines.forEach(time => {
+        if (time.highlight === undefined) time.highlight = "";
+      });
     });
-  }
+  });
 });
 
 function saveData() {
@@ -985,7 +994,8 @@ function handleAdminFormSubmit(e) {
     const dateStr = document.getElementById("afEpDate").value, ticketTheme = document.getElementById("afTicketTheme").value, desc = document.getElementById("afEpDesc").value;
     if (idx >= 0) {
       CHONG_EPS[idx].ep = epNo; CHONG_EPS[idx].title = title; CHONG_EPS[idx].dateStr = dateStr; CHONG_EPS[idx].ticketTheme = ticketTheme;
-      if (CHONG_EPS[idx].tabs && CHONG_EPS[idx].tabs[0]) CHONG_EPS[idx].tabs[0].desc = desc;
+      const ensured = ensureChongTabStructure(CHONG_EPS[idx], 0);
+      if (ensured) ensured.tabObj.desc = desc;
     } else {
       CHONG_EPS.push({ ep: epNo, title, dateStr, ticketTheme, tabs: [{ tabTitle: "본편", customTitle: "", subDate: "", desc, sections: [{ title: "", timelines: [{ text: "방송 시작", url: "", spacing: 0, highlight: "" }] }] }] });
     }
@@ -1061,7 +1071,8 @@ function openSubAdminModal(parentId, type, ex1 = "", ex2 = "", ex3 = "", ex4 = "
     container.innerHTML = `<label>탭 이름</label><input type="text" id="asTabTitle" value="벌칙"><label>탭 별도 제목</label><input type="text" id="asTabCustomTitle"><label>벌칙/회식 날짜</label><input type="text" id="asTabSubDate"><label>설명</label><textarea id="asTabDesc" rows="3"></textarea>`;
   } else if (type === "chong-tab-edit") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
-    const tabObj = epObj.tabs[ex1];
+    const ensured = ensureChongTabStructure(epObj, ex1);
+    const tabObj = ensured ? ensured.tabObj : { tabTitle: "본편", customTitle: "", subDate: "", desc: "" };
     document.getElementById("asTitle").textContent = "탭 정보 수정";
     container.innerHTML = `<label>탭 이름</label><input type="text" id="asTabTitle" value="${tabObj.tabTitle}"><label>탭 별도 제목</label><input type="text" id="asTabCustomTitle" value="${tabObj.customTitle||''}"><label>벌칙/회식 날짜</label><input type="text" id="asTabSubDate" value="${tabObj.subDate||''}"><label>설명</label><textarea id="asTabDesc" rows="3">${tabObj.desc||''}</textarea>`;
   } else if (type === "chong-section-add") {
@@ -1069,13 +1080,18 @@ function openSubAdminModal(parentId, type, ex1 = "", ex2 = "", ex3 = "", ex4 = "
     container.innerHTML = `<label>섹션 제목</label><input type="text" id="asSecTitle">`;
   } else if (type === "chong-section-edit") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
-    const secObj = epObj.tabs[ex1].sections[ex2];
+    const ensured = ensureChongTabStructure(epObj, ex1);
+    const secIdx = parseInt(ex2, 10) || 0;
+    const secObj = ensured?.tabObj?.sections?.[secIdx] || { title: "" };
     document.getElementById("asTitle").textContent = "섹션 제목 수정";
     container.innerHTML = `<label>섹션 제목</label><input type="text" id="asSecTitle" value="${secObj.title||''}">`;
   } else if (type === "chong-timeline-add" || type === "chong-timeline-edit") {
     const isEdit = type === "chong-timeline-edit";
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
-    const item = isEdit ? epObj.tabs[ex1].sections[ex2].timelines[ex3] : { text: "", url: "", highlight: "" };
+    const ensured = ensureChongTabStructure(epObj, ex1);
+    const secIdx = parseInt(ex2, 10) || 0;
+    const timeIdx = parseInt(ex3, 10) || 0;
+    const item = isEdit ? (ensured?.tabObj?.sections?.[secIdx]?.timelines?.[timeIdx] || { text: "", url: "", highlight: "" }) : { text: "", url: "", highlight: "" };
     document.getElementById("asTitle").textContent = isEdit ? "타임라인 수정" : "타임라인 내용 추가";
     container.innerHTML = `
       <label>내용</label><textarea id="asChongText" rows="3">${item.text}</textarea>
@@ -1180,22 +1196,39 @@ function handleSubFormSubmit(e) {
     }
   } else if (type === "chong-tab-add") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
-    if (epObj) epObj.tabs.push({ tabTitle: document.getElementById("asTabTitle").value.trim(), customTitle: document.getElementById("asTabCustomTitle").value.trim(), subDate: document.getElementById("asTabSubDate").value.trim(), desc: document.getElementById("asTabDesc").value, sections: [{ title: "", timelines: [{ text: "시작", url: "", spacing: 0, highlight: "" }] }] });
+    if (epObj) {
+      ensureChongTabStructure(epObj, 0);
+      epObj.tabs.push({ tabTitle: document.getElementById("asTabTitle").value.trim(), customTitle: document.getElementById("asTabCustomTitle").value.trim(), subDate: document.getElementById("asTabSubDate").value.trim(), desc: document.getElementById("asTabDesc").value, sections: [{ title: "", timelines: [{ text: "시작", url: "", spacing: 0, highlight: "" }] }] });
+    }
   } else if (type === "chong-tab-edit") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
-    if (epObj && epObj.tabs[ex1]) Object.assign(epObj.tabs[ex1], { tabTitle: document.getElementById("asTabTitle").value.trim(), customTitle: document.getElementById("asTabCustomTitle").value.trim(), subDate: document.getElementById("asTabSubDate").value.trim(), desc: document.getElementById("asTabDesc").value });
+    const ensured = ensureChongTabStructure(epObj, ex1);
+    if (ensured) Object.assign(ensured.tabObj, { tabTitle: document.getElementById("asTabTitle").value.trim(), customTitle: document.getElementById("asTabCustomTitle").value.trim(), subDate: document.getElementById("asTabSubDate").value.trim(), desc: document.getElementById("asTabDesc").value });
   } else if (type === "chong-section-add") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
-    if (epObj && epObj.tabs[ex1]) epObj.tabs[ex1].sections.push({ title: document.getElementById("asSecTitle").value, timelines: [] });
+    const ensured = ensureChongTabStructure(epObj, ex1);
+    if (ensured) {
+      ensured.tabObj.sections.push({ title: document.getElementById("asSecTitle").value, timelines: [] });
+    }
   } else if (type === "chong-section-edit") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
-    if (epObj && epObj.tabs[ex1]?.sections[ex2]) epObj.tabs[ex1].sections[ex2].title = document.getElementById("asSecTitle").value;
+    const ensured = ensureChongTabStructure(epObj, ex1);
+    const secIdx = parseInt(ex2, 10) || 0;
+    if (ensured?.tabObj?.sections?.[secIdx]) ensured.tabObj.sections[secIdx].title = document.getElementById("asSecTitle").value;
   } else if (type === "chong-timeline-add") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
-    if (epObj && epObj.tabs[ex1]?.sections[ex2]) epObj.tabs[ex1].sections[ex2].timelines.push({ text: document.getElementById("asChongText").value, url: document.getElementById("asChongUrl").value, spacing: 0, highlight: document.getElementById("asChongHighlight").value });
+    const ensured = ensureChongTabStructure(epObj, ex1);
+    const secIdx = parseInt(ex2, 10) || 0;
+    if (ensured?.tabObj?.sections?.[secIdx]) {
+      if (!Array.isArray(ensured.tabObj.sections[secIdx].timelines)) ensured.tabObj.sections[secIdx].timelines = [];
+      ensured.tabObj.sections[secIdx].timelines.push({ text: document.getElementById("asChongText").value, url: document.getElementById("asChongUrl").value, spacing: 0, highlight: document.getElementById("asChongHighlight").value });
+    }
   } else if (type === "chong-timeline-edit") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(parentId));
-    const item = epObj?.tabs[ex1]?.sections[ex2]?.timelines[ex3];
+    const ensured = ensureChongTabStructure(epObj, ex1);
+    const secIdx = parseInt(ex2, 10) || 0;
+    const timeIdx = parseInt(ex3, 10) || 0;
+    const item = ensured?.tabObj?.sections?.[secIdx]?.timelines?.[timeIdx];
     if (item) Object.assign(item, { text: document.getElementById("asChongText").value, url: document.getElementById("asChongUrl").value, highlight: document.getElementById("asChongHighlight").value });
   } else if (type === "mc-day") {
     const srv = MC_SERVERS.find(s => s.id === parentId);
@@ -1246,11 +1279,14 @@ function deletePledgeItem(pIdx) {
 }
 
 function copyTimelineItem(targetType, parentId, idx1, idx2, idx3) {
+  const tIdx = parseInt(idx1, 10) || 0;
+  const sIdx = parseInt(idx2, 10) || 0;
+  const iIdx = parseInt(idx3, 10) || 0;
   const list = targetType === "chong"
-    ? CHONG_EPS.find(e => String(e.ep) === String(parentId))?.tabs[idx1]?.sections[idx2]?.timelines
-    : MC_SERVERS.find(s => s.id === parentId)?.days[idx1]?.sections[idx2]?.timelines;
-  if (!list || !list[idx3]) return;
-  list.splice(idx3 + 1, 0, JSON.parse(JSON.stringify(list[idx3])));
+    ? ensureChongTabStructure(CHONG_EPS.find(e => String(e.ep) === String(parentId)), tIdx)?.tabObj?.sections?.[sIdx]?.timelines
+    : MC_SERVERS.find(s => s.id === parentId)?.days[tIdx]?.sections[sIdx]?.timelines;
+  if (!list || !list[iIdx]) return;
+  list.splice(iIdx + 1, 0, JSON.parse(JSON.stringify(list[iIdx])));
   saveData(); render();
 }
 
@@ -1263,19 +1299,25 @@ function moveMcSection(serverId, dayIdx, secIdx, direction) {
 }
 
 function moveTimelineItem(targetType, parentId, idx1, idx2, idx3, direction) {
+  const tIdx = parseInt(idx1, 10) || 0;
+  const sIdx = parseInt(idx2, 10) || 0;
+  const iIdx = parseInt(idx3, 10) || 0;
   const list = targetType === "chong"
-    ? CHONG_EPS.find(e => String(e.ep) === String(parentId))?.tabs[idx1]?.sections[idx2]?.timelines
-    : MC_SERVERS.find(s => s.id === parentId)?.days[idx1]?.sections[idx2]?.timelines;
-  const targetIdx = idx3 + direction;
+    ? ensureChongTabStructure(CHONG_EPS.find(e => String(e.ep) === String(parentId)), tIdx)?.tabObj?.sections?.[sIdx]?.timelines
+    : MC_SERVERS.find(s => s.id === parentId)?.days[tIdx]?.sections[sIdx]?.timelines;
+  const targetIdx = iIdx + direction;
   if (!list || targetIdx < 0 || targetIdx >= list.length) return;
-  [list[idx3], list[targetIdx]] = [list[targetIdx], list[idx3]];
+  [list[iIdx], list[targetIdx]] = [list[targetIdx], list[iIdx]];
   saveData(); render();
 }
 
 function adjustSpacing(targetType, parentId, idx1, idx2, idx3, delta) {
+  const tIdx = parseInt(idx1, 10) || 0;
+  const sIdx = parseInt(idx2, 10) || 0;
+  const iIdx = parseInt(idx3, 10) || 0;
   const item = targetType === "chong"
-    ? CHONG_EPS.find(e => String(e.ep) === String(parentId))?.tabs[idx1]?.sections[idx2]?.timelines[idx3]
-    : MC_SERVERS.find(s => s.id === parentId)?.days[idx1]?.sections[idx2]?.timelines[idx3];
+    ? ensureChongTabStructure(CHONG_EPS.find(e => String(e.ep) === String(parentId)), tIdx)?.tabObj?.sections?.[sIdx]?.timelines?.[iIdx]
+    : MC_SERVERS.find(s => s.id === parentId)?.days[tIdx]?.sections[sIdx]?.timelines?.[iIdx];
   if (!item) return;
   item.spacing = Math.max(0, (item.spacing || 0) + delta);
   saveData(); render();
@@ -1283,16 +1325,19 @@ function adjustSpacing(targetType, parentId, idx1, idx2, idx3, delta) {
 
 function deleteSubItem(target, id, idx1, idx2, idx3) {
   if (!confirm("해당 항목을 삭제하시겠습니까?")) return;
+  const i1 = parseInt(idx1, 10) || 0;
+  const i2 = parseInt(idx2, 10) || 0;
+  const i3 = parseInt(idx3, 10) || 0;
   if (target === "chong-tab") {
     const epObj = CHONG_EPS.find(e => String(e.ep) === String(id));
-    if (epObj.tabs.length <= 1) { alert("최소 1개의 탭은 유지되어야 합니다."); return; }
-    epObj.tabs.splice(idx1, 1);
-  } else if (target === "chong-section") CHONG_EPS.find(e => String(e.ep) === String(id))?.tabs[idx1]?.sections.splice(idx2, 1);
-  else if (target === "chong-timeline") CHONG_EPS.find(e => String(e.ep) === String(id))?.tabs[idx1]?.sections[idx2]?.timelines.splice(idx3, 1);
-  else if (target === "mc-day") MC_SERVERS.find(s => s.id === id)?.days.splice(idx1, 1);
-  else if (target === "mc-video") MC_SERVERS.find(s => s.id === id)?.days[idx1]?.videos.splice(idx2, 1);
-  else if (target === "mc-section") MC_SERVERS.find(s => s.id === id)?.days[idx1]?.sections.splice(idx2, 1);
-  else if (target === "mc-timeline") MC_SERVERS.find(s => s.id === id)?.days[idx1]?.sections[idx2]?.timelines.splice(idx3, 1);
+    if (!epObj || !Array.isArray(epObj.tabs) || epObj.tabs.length <= 1) { alert("최소 1개의 탭은 유지되어야 합니다."); return; }
+    epObj.tabs.splice(i1, 1);
+  } else if (target === "chong-section") ensureChongTabStructure(CHONG_EPS.find(e => String(e.ep) === String(id)), i1)?.tabObj?.sections?.splice(i2, 1);
+  else if (target === "chong-timeline") ensureChongTabStructure(CHONG_EPS.find(e => String(e.ep) === String(id)), i1)?.tabObj?.sections?.[i2]?.timelines?.splice(i3, 1);
+  else if (target === "mc-day") MC_SERVERS.find(s => s.id === id)?.days.splice(i1, 1);
+  else if (target === "mc-video") MC_SERVERS.find(s => s.id === id)?.days[i1]?.videos.splice(i2, 1);
+  else if (target === "mc-section") MC_SERVERS.find(s => s.id === id)?.days[i1]?.sections.splice(i2, 1);
+  else if (target === "mc-timeline") MC_SERVERS.find(s => s.id === id)?.days[i1]?.sections[i2]?.timelines.splice(i3, 1);
   saveData(); render();
 }
 
@@ -1523,8 +1568,9 @@ function renderChongList() {
 
 function renderChongDetail(epNo, tabIdx = 0) {
   const epObj = CHONG_EPS.find(e => String(e.ep) === String(epNo)) || CHONG_EPS[0];
-  if (!epObj.tabs) epObj.tabs = [{ tabTitle: "본편", customTitle: "", subDate: "", desc: epObj.desc || "", sections: epObj.sections || [{ title: "", timelines: epObj.timeline || [] }] }];
-  const curTab = epObj.tabs[tabIdx] || epObj.tabs[0];
+  const ensured = ensureChongTabStructure(epObj, tabIdx);
+  const activeTabIdx = ensured ? ensured.safeTabIdx : 0;
+  const curTab = ensured ? ensured.tabObj : { tabTitle: "본편", customTitle: "", subDate: "", desc: "", sections: [] };
   const headerTitle = curTab.customTitle ? curTab.customTitle : epObj.title;
   const activeToneKey = resolveChongToneKey(curTab.tabTitle || headerTitle, "");
   const activeToneHex = getChongToneHex(activeToneKey);
@@ -1538,12 +1584,12 @@ function renderChongDetail(epNo, tabIdx = 0) {
       <a class="back-btn" style="cursor:pointer; font-weight:700; color:var(--ivory-accent);" onclick="location.hash='#chong'">← 총겜동 목록으로</a>
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h2 class="chong-heading" style="color:${activeToneHex};">Ep.${epObj.ep} ${headerTitle}</h2>
-        ${isAdmin ? `<div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn-btn" onclick="openAdminModal('chong', ${CHONG_EPS.indexOf(epObj)})">에피소드 수정</button><button class="btn-btn" style="background:var(--ivory-bg); color:${activeToneHex}; border-color:var(--ivory-line); font-weight:bold;" onclick="openSubAdminModal('${epObj.ep}', 'chong-tab-edit', ${tabIdx})">탭/날짜 수정</button><button class="btn-btn" style="background:${activeToneHex}; color:#fff; border-color:${activeToneHex}; font-weight:bold;" onclick="openSubAdminModal('${epObj.ep}', 'chong-section-add', ${tabIdx})">+ 섹션 추가</button><button class="btn-btn" style="color:red;" onclick="deleteSubItem('chong-tab', '${epObj.ep}', ${tabIdx})">탭 삭제</button></div>` : ''}
+        ${isAdmin ? `<div style="display:flex; gap:6px; flex-wrap:wrap;"><button class="btn-btn" onclick="openAdminModal('chong', ${CHONG_EPS.indexOf(epObj)})">에피소드 수정</button><button class="btn-btn" style="background:var(--ivory-bg); color:${activeToneHex}; border-color:var(--ivory-line); font-weight:bold;" onclick="openSubAdminModal('${epObj.ep}', 'chong-tab-edit', ${activeTabIdx})">탭/날짜 수정</button><button class="btn-btn" style="background:${activeToneHex}; color:#fff; border-color:${activeToneHex}; font-weight:bold;" onclick="openSubAdminModal('${epObj.ep}', 'chong-section-add', ${activeTabIdx})">+ 섹션 추가</button><button class="btn-btn" style="color:red;" onclick="deleteSubItem('chong-tab', '${epObj.ep}', ${activeTabIdx})">탭 삭제</button></div>` : ''}
       </div>
       <div class="day-tabs" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         ${epObj.tabs.map((t, idx) => {
           const tHex = getChongToneHex(resolveChongToneKey(t.tabTitle, ""));
-          const isSelected = idx === tabIdx;
+          const isSelected = idx === activeTabIdx;
           return `<button class="day-tab-btn" style="width:auto; border:1.5px solid ${isSelected ? tHex : 'var(--ivory-line)'}; background:${isSelected ? 'var(--ivory-bg)' : '#ffffff'}; color:${isSelected ? tHex : 'var(--ivory-accent)'}; display:inline-flex; align-items:center; justify-content:center; padding:8px 18px; border-radius:999px;" onclick="location.hash='#chong-${epObj.ep}-t${idx}'" ${isSelected ? 'aria-selected="true"' : ''}>${t.tabTitle}</button>`;
         }).join('')}
         ${isAdmin ? `<button class="btn-accent" style="background:${activeToneHex}; color:#fff; border-radius:999px; padding:8px 18px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-tab-add')">+ 서브 탭 추가</button>` : ''}
@@ -1564,12 +1610,12 @@ function renderChongDetail(epNo, tabIdx = 0) {
               <li style="flex-direction:column; align-items:stretch;">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                   <div style="display:inline-flex; align-items:center; min-height:26px;">${item.url ? `<a href="${item.url}" target="_blank"><span class="arrow">↗</span> ${textHtml}</a>` : textHtml}</div>
-                  ${isAdmin ? `<div style="display:flex; align-items:center; gap:4px;"><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="moveTimelineItem('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, -1)" ${tIdx===0?'disabled':''}>▲</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="moveTimelineItem('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, 1)" ${tIdx===sec.timelines.length-1?'disabled':''}>▼</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="adjustSpacing('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, 1)">＋</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="adjustSpacing('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx}, -1)">－</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-timeline-edit', ${tabIdx}, ${sIdx}, ${tIdx})">수정</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="copyTimelineItem('chong', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx})">복사</button><button class="btn-btn" style="padding:1px 5px; font-size:11px; color:red;" onclick="deleteSubItem('chong-timeline', '${epObj.ep}', ${tabIdx}, ${sIdx}, ${tIdx})">삭제</button></div>` : ''}
+                  ${isAdmin ? `<div style="display:flex; align-items:center; gap:4px;"><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="moveTimelineItem('chong', '${epObj.ep}', ${activeTabIdx}, ${sIdx}, ${tIdx}, -1)" ${tIdx===0?'disabled':''}>▲</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="moveTimelineItem('chong', '${epObj.ep}', ${activeTabIdx}, ${sIdx}, ${tIdx}, 1)" ${tIdx===sec.timelines.length-1?'disabled':''}>▼</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="adjustSpacing('chong', '${epObj.ep}', ${activeTabIdx}, ${sIdx}, ${tIdx}, 1)">＋</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="adjustSpacing('chong', '${epObj.ep}', ${activeTabIdx}, ${sIdx}, ${tIdx}, -1)">－</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-timeline-edit', ${activeTabIdx}, ${sIdx}, ${tIdx})">수정</button><button class="btn-btn" style="padding:1px 5px; font-size:11px;" onclick="copyTimelineItem('chong', '${epObj.ep}', ${activeTabIdx}, ${sIdx}, ${tIdx})">복사</button><button class="btn-btn" style="padding:1px 5px; font-size:11px; color:red;" onclick="deleteSubItem('chong-timeline', '${epObj.ep}', ${activeTabIdx}, ${sIdx}, ${tIdx})">삭제</button></div>` : ''}
                 </div>
                 ${spacingStyles}
               </li>`;
           }).join('')}</ul>`;
-          return `<div class="ep-box"><div class="ep-box-title ${hasTitle ? 'ep-box-title-line' : ''} ${isNoticeSection ? 'notice-header' : ''}"><span>${hasTitle ? sec.title : ''}</span>${isAdmin ? `<div style="display:flex; gap:6px; align-items:center; margin-left:auto;"><button class="btn-btn" style="font-size:11px; padding:3px 8px; background:var(--ivory-bg); color:${activeToneHex}; border-color:var(--ivory-line); font-weight:bold;" onclick="openSubAdminModal('${epObj.ep}', 'chong-timeline-add', ${tabIdx}, ${sIdx})">+ 추가</button><button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-section-edit', ${tabIdx}, ${sIdx})">제목 수정</button><button class="btn-btn" style="font-size:11px; padding:2px 6px; color:red;" onclick="deleteSubItem('chong-section', '${epObj.ep}', ${tabIdx}, ${sIdx})">삭제</button></div>` : ''}</div>${timelinesHtml}</div>`;
+          return `<div class="ep-box"><div class="ep-box-title ${hasTitle ? 'ep-box-title-line' : ''} ${isNoticeSection ? 'notice-header' : ''}"><span>${hasTitle ? sec.title : ''}</span>${isAdmin ? `<div style="display:flex; gap:6px; align-items:center; margin-left:auto;"><button class="btn-btn" style="font-size:11px; padding:3px 8px; background:var(--ivory-bg); color:${activeToneHex}; border-color:var(--ivory-line); font-weight:bold;" onclick="openSubAdminModal('${epObj.ep}', 'chong-timeline-add', ${activeTabIdx}, ${sIdx})">+ 추가</button><button class="btn-btn" style="font-size:11px; padding:2px 6px;" onclick="openSubAdminModal('${epObj.ep}', 'chong-section-edit', ${activeTabIdx}, ${sIdx})">제목 수정</button><button class="btn-btn" style="font-size:11px; padding:2px 6px; color:red;" onclick="deleteSubItem('chong-section', '${epObj.ep}', ${activeTabIdx}, ${sIdx})">삭제</button></div>` : ''}</div>${timelinesHtml}</div>`;
         }).join('')}
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:30px; flex-wrap:wrap;">
