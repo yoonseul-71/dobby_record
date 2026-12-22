@@ -521,7 +521,7 @@ footer.bottom-footer {
 
 <script>
 const GAME_MODES = {
-  "발로란트": ["전체", "내전", "랜드", "CK"],
+  "발로란트": ["전체", "내전", "랜드", "CK", "공장"],
   "롤": ["전체", "랜드", "CK"],
   "배그": ["전체", "킬내기", "랜드", "공장"]
 };
@@ -903,6 +903,7 @@ function openAdminModal(target, idx = -1, copyIdx = -1) {
     let r = idx >= 0 ? setsData[idx] : {};
     if (copyIdx >= 0) { r = { ...setsData[copyIdx] }; document.getElementById("afIdx").value = "-1"; }
     const currentGame = r.game || S.game;
+    const modePresets = (GAME_MODES[currentGame] || ["전체", "내전", "랜드", "CK", "공장"]).filter(m => m !== "전체");
     document.getElementById("adminFormTitle").textContent = (copyIdx >= 0) ? "같은 날 전적 복사해서 추가" : (idx >= 0 ? "전적 수정" : "새 전적 추가");
     container.innerHTML = `
       <label>날짜 (YYYY-MM-DD)</label><input type="text" id="afDate" value="${r.date||''}">
@@ -912,7 +913,9 @@ function openAdminModal(target, idx = -1, copyIdx = -1) {
         <option value="롤" ${currentGame==='롤'?'selected':''}>롤</option>
         <option value="배그" ${currentGame==='배그'?'selected':''}>배그</option>
       </select>
-      <label>종류 (예: 랜드, CK 등)</label><input type="text" id="afMode" value="${r.mode||''}">
+      <label>종류 (예: 내전, 랜드, CK, 공장)</label>
+      <input type="text" id="afMode" list="afModeOptions" value="${r.mode||''}">
+      <datalist id="afModeOptions">${modePresets.map(m => `<option value="${m}">`).join("")}</datalist>
       <label>밸런스</label><input type="text" id="afBalance" value="${r.balance||''}">
       <div id="recordGameFields"></div>
       <label>결과</label>
@@ -1390,7 +1393,9 @@ function renderRecords() {
   const yearsSet = new Set(["전체", "2024년", "2025년", "2026년"]);
   setsData.forEach(r => { if (r.date && r.date.length >= 4) yearsSet.add(r.date.slice(0, 4) + "년"); });
   const years = Array.from(yearsSet).sort((a, b) => a === "전체" ? -1 : b === "전체" ? 1 : a.localeCompare(b));
-  const currentModes = GAME_MODES[S.game] || ["전체"];
+  const gameFilteredRows = setsData.filter(r => r.game === S.game);
+  const hasFactoryInGame = gameFilteredRows.some(r => r.mode && (r.mode === "공장" || r.mode.startsWith("공장")));
+  const currentModes = (GAME_MODES[S.game] || ["전체"]).filter(m => !(S.game === "발로란트" && m === "공장" && !hasFactoryInGame && S.mode !== "공장"));
 
   let rows = setsData.filter(r => r.game === S.game);
   if (S.year !== "전체") rows = rows.filter(r => r.date && r.date.startsWith(S.year.replace("년", "")));
@@ -1401,7 +1406,6 @@ function renderRecords() {
   const lossCount = rows.filter(r => r.result === "L").length;
   const winRate = (winCount + lossCount) ? Math.round((winCount / (winCount + lossCount)) * 100) : 0;
 
-  const gameFilteredRows = setsData.filter(r => r.game === S.game);
   const yearFilteredRows = S.year === "전체" ? gameFilteredRows : gameFilteredRows.filter(r => r.date && r.date.startsWith(S.year.replace("년", "")));
 
   const gameTabsHtml = games.map(g => `<button class="game-tab-btn" onclick="setGame('${g}')" aria-pressed="${S.game === g}">${g}</button>`).join("");
