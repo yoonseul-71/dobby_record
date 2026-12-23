@@ -522,7 +522,7 @@ footer.bottom-footer {
 <script>
 const GAME_MODES = {
   "발로란트": ["전체", "내전", "랜드", "CK", "공장"],
-  "롤": ["전체", "랜드", "CK"],
+  "롤": ["전체", "랜드", "CK", "공장"],
   "배그": ["전체", "킬내기", "랜드", "공장"]
 };
 
@@ -1395,7 +1395,7 @@ function renderRecords() {
   const years = Array.from(yearsSet).sort((a, b) => a === "전체" ? -1 : b === "전체" ? 1 : a.localeCompare(b));
   const gameFilteredRows = setsData.filter(r => r.game === S.game);
   const hasFactoryInGame = gameFilteredRows.some(r => r.mode && (r.mode === "공장" || r.mode.startsWith("공장")));
-  const currentModes = (GAME_MODES[S.game] || ["전체"]).filter(m => !(S.game === "발로란트" && m === "공장" && !hasFactoryInGame && S.mode !== "공장"));
+  const currentModes = (GAME_MODES[S.game] || ["전체"]).filter(m => !((S.game === "발로란트" || S.game === "롤") && m === "공장" && !hasFactoryInGame && S.mode !== "공장"));
 
   let rows = setsData.filter(r => r.game === S.game);
   if (S.year !== "전체") rows = rows.filter(r => r.date && r.date.startsWith(S.year.replace("년", "")));
